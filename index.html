@@ -3,342 +3,735 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d47b5">
+<meta name="theme-color" content="#89cbb6">
 <title>Journal to Tally</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#fdf7df;--paper:#fffdf2;--blue:#0d47b5;--blue2:#2f7be0;--navy:#0a2c70;--sky:#a9cff7;--red:#e5483d;--yellow:#ffe58a;--pink:#ffd3cd;--mint:#c9f0de;--ink:#10357d;--ok:#12805c;
-  --hand:"Gaegu","Caveat Brush","Comic Sans MS",cursive;--disp:"Caveat Brush","Gaegu",cursive;--bodyf:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{
+  --bg:#ece5d8;
+  --cream:#f8f4ed;
+  --paper:#ffffff;
+  --soft:#f2ece1;
+  --ink:#1a1a1a;
+  --muted:#5e5a53;
+  --mint:#89cbb6;
+  --mint-light:#dff2ec;
+  --pink:#f4b6b1;
+  --pink-light:#fce7e5;
+  --peach:#f6c29d;
+  --peach-dark:#e79e6d;
+  --peach-light:#fdf0e5;
+  --sky:#b4d2ec;
+  --sky-light:#e8f2fb;
+  --ok:#227a5d;
+  --bad:#c84339;
+  --line:1.5px solid #1a1a1a;
+  --disp:"Outfit",system-ui,sans-serif;
+  --bodyf:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--bodyf);color:var(--ink);min-height:100vh;padding:22px 16px;line-height:1.45;
-  background:radial-gradient(circle at 15% 10%,#3a7bea 0,#0e4bb8 40%,#05225c 100%) fixed}
+body{
+  font-family:var(--bodyf);
+  color:var(--ink);
+  min-height:100vh;
+  padding:20px 14px;
+  line-height:1.45;
+  background:var(--bg);
+}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 .hidden{display:none!important}
-svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-svg.dd{fill:none;stroke:var(--blue);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob);overflow:visible}
-.rd{stroke:var(--red)}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.app{position:relative;max-width:920px;margin:0 auto;min-height:calc(100vh - 44px);border-radius:36px;overflow:hidden;padding-bottom:120px;
-  box-shadow:0 30px 80px rgba(0,0,0,.45);background-color:var(--cream);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' fill='none' stroke='%230d47b5' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M22 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M100 96q6-9 12 0t12 0'/%3E%3Ccircle cx='128' cy='30' r='5'/%3E%3Cpath d='M44 126l9 9m0-9l-9 9'/%3E%3Cpath d='M130 140c-6-6-14-1-8 6l8 7 8-7c6-7-2-12-8-6z'/%3E%3C/svg%3E")}
+/* App Shell */
+.app{
+  position:relative;
+  max-width:900px;
+  margin:0 auto;
+  min-height:calc(100vh - 40px);
+  border-radius:34px;
+  overflow:hidden;
+  padding-bottom:104px;
+  background:var(--cream);
+  border:2px solid var(--ink);
+  box-shadow:0 22px 60px rgba(26,26,26,.14);
+}
 
-/* top bar */
-.top{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 22px 6px}
-.word{font-family:var(--disp);font-size:30px;letter-spacing:.5px;color:var(--blue);line-height:1}
-.word i{font-style:normal;color:var(--red)}
-.pillbtn{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--blue)}
-.pillbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--blue)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
-.dot.on{background:#22c58b}
+/* Pastel Wave Headers per Phase (inspired by LingoLink) */
+.wave-bg{
+  position:relative;
+  padding:0 22px 22px;
+  border-bottom:var(--line);
+  border-radius:0 0 34px 34px;
+  overflow:hidden;
+}
+.s1 .wave-bg{background:var(--mint)}
+.s2 .wave-bg{background:var(--pink)}
+.s3 .wave-bg{background:var(--sky)}
+.s4 .wave-bg{background:var(--peach)}
 
-/* screens */
-.screen{display:none;padding:6px 22px 24px}
-.screen.on{display:block;animation:pop .38s ease}
-@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.phase{display:inline-block;font-family:var(--hand);font-weight:700;font-size:20px;color:var(--red);transform:rotate(-2deg);margin-top:4px}
-.hero{position:relative;display:grid;place-items:center;height:190px;margin:2px 0 4px}
-.blob{position:absolute;width:190px;height:150px;border-radius:58% 42% 55% 45%/50% 58% 42% 50%;z-index:0}
-.hero svg{position:relative;z-index:1;width:210px;height:170px}
-.note{position:absolute;z-index:2;font-family:var(--hand);font-weight:700;font-size:19px;color:var(--red);line-height:1.05;text-align:center}
-.note.l{left:6%;top:18px;transform:rotate(-9deg)}
-.note.r{right:6%;bottom:14px;transform:rotate(7deg)}
-h2.title{font-family:var(--disp);font-weight:400;font-size:38px;line-height:1;color:var(--blue);text-align:center}
-p.sub{text-align:center;font-family:var(--hand);font-weight:700;font-size:21px;color:var(--ink);opacity:.85;margin:6px auto 18px;max-width:440px;line-height:1.15}
-.s1 .blob{background:var(--yellow)} .s2 .blob{background:var(--sky)} .s3 .blob{background:var(--pink)} .s4 .blob{background:var(--mint)}
+/* Top Bar */
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:calc(16px + env(safe-area-inset-top)) 22px 12px;
+  background:transparent;
+  position:relative;
+  z-index:10;
+}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-ic{
+  width:34px;height:34px;border-radius:12px;
+  background:var(--paper);border:var(--line);
+  display:grid;place-items:center;
+  font-family:var(--disp);font-weight:800;font-size:17px;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.word{font-family:var(--disp);font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--ink);line-height:1}
+.word i{font-style:normal;color:var(--bad)}
+.pillbtn{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;
+  border:var(--line);background:var(--paper);color:var(--ink);
+  font-weight:700;font-size:12.5px;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:.12s;
+}
+.pillbtn:active{transform:translate(1.5px,1.5px);box-shadow:0 0 0 var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);border:1px solid var(--ink)}
+.dot.on{background:#34b885}
 
-/* cards */
-.bluecard{background:linear-gradient(180deg,#0f4fc4 0,#2b72de 100%);border-radius:26px;padding:18px;color:var(--cream);box-shadow:0 10px 0 rgba(10,44,112,.18)}
-.bluecard label.cl,.eyebrow{font-family:var(--hand);font-weight:700;font-size:20px;letter-spacing:.3px}
-.eyebrow.dk{color:var(--blue)}
-textarea{width:100%;min-height:104px;resize:vertical;margin-top:8px;border:0;border-radius:18px;background:var(--cream);color:var(--ink);padding:14px 16px;font-size:16px;outline:3px solid transparent;transition:.15s}
-textarea::placeholder{color:#8a97b5}
-textarea:focus,.field input:focus,.field select:focus,.modal input:focus{outline:3px solid var(--yellow)}
-.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.tile{font-family:var(--hand);font-weight:700;font-size:18px;padding:5px 14px;border-radius:999px;color:var(--cream);border:2px dashed rgba(253,247,223,.7);transition:.15s}
-.tile:hover{background:rgba(253,247,223,.18);transform:rotate(-2deg)}
-.cardc{background:var(--paper);border:2.5px solid var(--blue);border-radius:22px;box-shadow:5px 5px 0 var(--blue);padding:14px 16px}
-.togg{display:flex;align-items:center;gap:8px;font-family:var(--hand);font-weight:700;font-size:20px;color:var(--blue);width:100%;text-align:left}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.field label{display:block;font-size:12px;font-weight:800;margin-bottom:4px;opacity:.75}
-.field input,.field select,.modal input{width:100%;min-height:44px;border:2px solid var(--blue);border-radius:12px;background:var(--cream);padding:8px 12px;font-size:16px;outline:3px solid transparent}
-.err{display:flex;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;background:#ffe3df;border:2.5px solid var(--red);color:#a02015;font-weight:700;font-size:14px}
+/* Screens */
+.screen{display:none;padding:0 0 24px}
+.screen.on{display:block;animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.hero-wrap{padding:0 22px}
+.phase-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;padding-top:6px}
+.phase{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  padding:4px 12px;border-radius:999px;
+  background:var(--paper);border:var(--line);color:var(--ink);
+}
+.sticker{
+  display:inline-block;
+  font-family:var(--disp);font-weight:800;font-size:12.5px;letter-spacing:.3px;
+  text-transform:uppercase;text-align:center;line-height:1.1;
+  padding:7px 12px;border-radius:14px;
+  background:var(--peach);border:var(--line);color:var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+  transform:rotate(5deg);
+}
+.sticker.mint{background:var(--mint)}
+.sticker.pink{background:var(--pink)}
+.sticker.sky{background:var(--sky)}
+
+.hero-grid{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero-text{flex:1}
+h2.title{
+  font-family:var(--disp);font-weight:800;font-size:34px;line-height:1.08;
+  letter-spacing:-.8px;color:var(--ink);
+}
+p.sub{
+  font-size:14.5px;font-weight:500;color:var(--ink);opacity:.86;
+  margin-top:6px;max-width:460px;line-height:1.4;
+}
+.hero-art{
+  flex:none;width:112px;height:112px;
+  border-radius:26px;background:var(--paper);border:var(--line);
+  display:grid;place-items:center;
+  box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-3deg);
+}
+.hero-art svg{width:76px;height:76px}
+
+.content{padding:20px 22px 0}
+
+/* Cards & Inputs */
+.panel{
+  background:var(--paper);
+  border:var(--line);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 4px 0 rgba(26,26,26,.09);
+}
+.panel.stacked{
+  box-shadow:0 5px 0 var(--cream),0 6.5px 0 var(--ink),0 11px 0 var(--cream),0 12.5px 0 rgba(26,26,26,.35);
+  margin-bottom:14px;
+}
+.panel.mint-card{background:var(--mint-light)}
+.panel.pink-card{background:var(--pink-light)}
+.panel.sky-card{background:var(--sky-light)}
+.panel.peach-card{background:var(--peach-light)}
+
+.eyebrow{
+  font-family:var(--disp);font-weight:700;font-size:13px;
+  text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.eyebrow.dark{color:var(--ink)}
+
+textarea{
+  width:100%;min-height:108px;resize:vertical;margin-top:10px;
+  border:var(--line);border-radius:18px;
+  background:var(--cream);color:var(--ink);
+  padding:14px 16px;font-size:15.5px;font-weight:500;
+  outline:none;transition:.15s;
+}
+textarea::placeholder{color:#8e887f;font-weight:400}
+textarea:focus,.field input:focus,.field select:focus,.modal input:focus{
+  background:var(--paper);
+  box-shadow:0 0 0 3px var(--peach);
+}
+
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tile{
+  font-size:12.5px;font-weight:700;
+  padding:6px 13px;border-radius:999px;
+  background:var(--cream);color:var(--ink);
+  border:var(--line);
+  transition:.12s;
+}
+.tile:hover{background:var(--mint-light);transform:translateY(-1px)}
+.tile.tax{background:var(--pink-light)}
+.tile.tax:hover{background:var(--pink)}
+
+.togg{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);
+  width:100%;text-align:left;
+}
+.togg-left{display:flex;align-items:center;gap:8px}
+.badge-pill{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  border:1.2px solid var(--ink);background:var(--cream);text-transform:uppercase;letter-spacing:.4px;
+}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--muted)}
+.field input,.field select,.modal input{
+  width:100%;min-height:44px;
+  border:var(--line);border-radius:14px;
+  background:var(--cream);padding:8px 12px;font-size:14.5px;font-weight:600;
+  outline:none;transition:.15s;
+}
+
+.err{
+  display:flex;align-items:center;gap:10px;margin-top:14px;
+  padding:12px 15px;border-radius:16px;
+  background:var(--pink-light);border:var(--line);color:#8f1f16;
+  font-weight:700;font-size:13.5px;
+}
+
+/* Buttons */
 .btnrow{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--hand);font-weight:700;font-size:23px;color:var(--cream);
-  background:var(--blue);border:2.5px solid #082f7a;border-radius:999px;padding:9px 26px;min-height:52px;box-shadow:4px 4px 0 var(--red);transition:.12s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--red)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--disp);font-weight:700;font-size:16px;
+  color:var(--ink);background:var(--mint);
+  border:var(--line);border-radius:999px;
+  padding:10px 24px;min-height:50px;
+  box-shadow:0 3px 0 var(--ink);
+  transition:.12s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .btn:disabled{opacity:.6}
-.btn.alt{background:var(--paper);color:var(--blue);border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
-.btn.alt:hover{box-shadow:5px 5px 0 var(--blue)} .btn.alt:active{box-shadow:1px 1px 0 var(--blue)}
-.btn.sm{font-size:18px;min-height:40px;padding:5px 16px;box-shadow:3px 3px 0 var(--red)}
-.btn.sm.alt{box-shadow:3px 3px 0 var(--blue)}
-.ghost{font-family:var(--hand);font-weight:700;font-size:19px;color:var(--ink);opacity:.7;padding:8px}
-.ghost:hover{opacity:1;color:var(--red)}
+.btn.peach{background:var(--peach)}
+.btn.alt{background:var(--paper)}
+.btn.sm{font-size:14px;min-height:38px;padding:6px 16px;box-shadow:0 2px 0 var(--ink)}
+.ghost{
+  font-family:var(--disp);font-weight:700;font-size:14.5px;
+  color:var(--muted);padding:8px 12px;border-radius:999px;
+}
+.ghost:hover{color:var(--bad);background:var(--pink-light)}
 .grow{flex:1}
 
-/* phase 2: notebook journal */
-.paper{position:relative;background:var(--paper);border:2.5px solid var(--blue);border-radius:22px;box-shadow:6px 6px 0 var(--blue);padding:8px 14px 8px 44px}
-.paper::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2.5px solid var(--red);opacity:.55}
-.paper::after{content:"";position:absolute;left:10px;top:20px;bottom:20px;width:10px;background:radial-gradient(circle,#dfe8f7 4px,#9db8e6 5px,transparent 6px) 0 0/10px 44px repeat-y}
-.jhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0 4px}
-.date{font-family:var(--hand);font-weight:700;font-size:19px;color:var(--blue)}
-.stampb{display:inline-flex;align-items:center;gap:6px;font-family:var(--hand);font-weight:700;font-size:19px;padding:2px 12px;border-radius:10px;border:2.5px solid var(--ok);color:var(--ok);transform:rotate(-3deg)}
-.stampb.bad{border-color:var(--red);color:var(--red)}
-.jl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dashed #c7d6f0}
-.jl.cr{padding-left:22px}
-.stamp{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:19px;border:2.5px solid}
-.jl.dr .stamp{color:var(--blue);border-color:var(--blue);background:#e6efff}
-.jl.cr .stamp{color:var(--red);border-color:var(--red);background:#ffe9e6}
-.jn b{display:block;font-size:16px;word-break:break-word}
-.jn small{display:block;font-size:12.5px;opacity:.7;line-height:1.25;margin-top:1px}
-.ja{font-family:var(--hand);font-weight:700;font-size:23px;white-space:nowrap}
-.jl.cr .ja{color:var(--red)}
-.tots{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0 8px}
-.tots div{border:2.5px solid var(--blue);border-radius:16px;padding:6px 12px;background:#e6efff}
-.tots div.c{border-color:var(--red);background:#ffe9e6}
-.tots small{font-family:var(--hand);font-weight:700;font-size:16px;display:block;opacity:.8}
-.tots b{font-family:var(--hand);font-size:24px}
-.sticky{position:relative;margin:22px 4px 4px;padding:16px 16px 14px;background:var(--yellow);border-radius:6px 6px 26px 6px;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(10,44,112,.18)}
-.sticky::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(3deg);background:rgba(229,72,61,.45);border-radius:3px}
-.sticky p{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.1;margin:4px 0 10px}
+/* Tax Quick Info Strip */
+.tax-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
+}
+.tax-mini{
+  padding:11px 12px;border-radius:18px;border:var(--line);background:var(--paper);
+  font-size:12px;line-height:1.3;
+}
+.tax-mini b{display:block;font-family:var(--disp);font-size:13.5px;margin-bottom:2px}
+.tax-mini.m{background:var(--mint-light)}
+.tax-mini.p{background:var(--pink-light)}
+.tax-mini.s{background:var(--sky-light)}
 
-/* phase 3: tally */
-.tallycard{background:linear-gradient(180deg,#0a2c70,#12409a);border-radius:26px;padding:18px;color:var(--cream);box-shadow:0 10px 0 rgba(10,44,112,.2)}
-.keyrow{display:flex;align-items:center;gap:16px}
-.keycap{min-width:88px;height:88px;border-radius:22px;background:var(--cream);color:var(--blue);display:grid;place-items:center;font-family:var(--disp);font-size:44px;box-shadow:0 7px 0 var(--red);transform:rotate(-3deg)}
-.keyrow .vn{font-family:var(--disp);font-size:34px;line-height:1}
-.keyrow .vs{font-family:var(--hand);font-weight:700;font-size:19px;opacity:.85}
-.ledgers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}
-.tk{position:relative;padding:10px 14px 10px 18px;background:var(--cream);color:var(--ink);border-radius:12px 18px 18px 12px;border:2px dashed var(--blue)}
-.tk::before{content:"";position:absolute;left:-2px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--navy);transform:translate(-50%,-50%)}
-.tk b{display:block;font-size:15px;word-break:break-word}
-.tk span{font-family:var(--hand);font-weight:700;font-size:17px;color:var(--red)}
-ol.steps{list-style:none;padding:0;margin-top:10px;position:relative}
-ol.steps li{position:relative;display:flex;gap:14px;padding:0 0 18px 0}
-ol.steps li:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;border-left:3px dotted rgba(253,247,223,.55)}
-ol.steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:22px;transform:rotate(-6deg);box-shadow:2px 2px 0 var(--red)}
-ol.steps span.t{padding-top:5px;font-size:15.5px}
-.bubble{position:relative;margin-top:14px;padding:14px 16px;background:var(--cream);color:var(--ink);border-radius:20px;border:2.5px solid var(--yellow)}
-.bubble::after{content:"";position:absolute;left:34px;bottom:-14px;width:22px;height:22px;background:var(--cream);border-right:2.5px solid var(--yellow);border-bottom:2.5px solid var(--yellow);transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 6px 0}
-.bubble p{font-size:14.5px;margin-top:2px}
+/* Phase 2: Journal */
+.jhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1.5px dashed rgba(26,26,26,.22)}
+.date{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink)}
+.stampb{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--disp);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;
+  padding:4px 12px;border-radius:999px;border:var(--line);
+  background:var(--mint);color:var(--ink);
+  transform:rotate(-2deg);
+}
+.stampb.bad{background:var(--pink);color:#8f1f16}
 
-/* phase 4: history */
-.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
-.hc{position:relative;cursor:pointer;padding:14px 16px;background:var(--paper);border:2.5px solid var(--blue);border-radius:20px;box-shadow:4px 4px 0 var(--blue);transition:.15s}
-.hc:nth-child(odd){transform:rotate(-.8deg)} .hc:nth-child(even){transform:rotate(.8deg)}
-.hc:hover{transform:rotate(0) translateY(-3px);box-shadow:6px 7px 0 var(--red)}
-.hc p{font-size:14.5px;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-right:26px}
-.hc .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
-.chipv{font-family:var(--hand);font-weight:700;font-size:17px;padding:0 12px;border-radius:999px;background:var(--blue);color:var(--cream)}
-.hc .amt{font-family:var(--hand);font-weight:700;font-size:24px;color:var(--red)}
-.hc .d{font-size:12px;opacity:.65;margin-top:2px}
-.del{position:absolute;top:10px;right:10px;color:var(--ink);opacity:.45;padding:4px;border-radius:50%}
-.del:hover{opacity:1;color:var(--red)}
-.none{grid-column:1/-1;text-align:center;padding:30px 10px;font-family:var(--hand);font-weight:700;font-size:23px;opacity:.7}
-.cnt{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--red);color:#fff;font-size:14px;font-weight:800;vertical-align:middle}
+.jl{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  padding:13px 0;border-bottom:1px dashed rgba(26,26,26,.18);
+}
+.jl:last-child{border-bottom:0}
+.jl.cr{padding-left:20px}
+.stamp{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;
+  font-family:var(--disp);font-weight:800;font-size:14px;
+  border:var(--line);
+}
+.jl.dr .stamp{background:var(--sky-light);color:var(--ink)}
+.jl.cr .stamp{background:var(--pink-light);color:var(--ink)}
+.jn b{display:block;font-size:15px;font-weight:700;word-break:break-word}
+.jn small{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.ja{font-family:var(--disp);font-weight:800;font-size:17px;white-space:nowrap}
+.jl.cr .ja{color:var(--bad)}
 
-/* bottom nav */
-nav{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(460px,calc(100vw - 24px));
-  display:flex;gap:4px;padding:8px;border-radius:999px;background:linear-gradient(180deg,#0f4fc4,#0a3a9c);box-shadow:0 12px 30px rgba(5,34,92,.5),inset 0 0 0 2px rgba(255,255,255,.15)}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:999px;color:rgba(253,247,223,.78);font-family:var(--hand);font-weight:700;font-size:15px;line-height:1.1;transition:.18s}
-nav button.on{background:var(--cream);color:var(--blue);transform:translateY(-3px);box-shadow:0 4px 0 var(--red)}
-nav button.lock{opacity:.5}
-nav svg.ic{width:22px;height:22px}
+.tots{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;margin-top:4px;border-top:1.5px solid var(--ink)}
+.tot-box{border:var(--line);border-radius:16px;padding:10px 14px;background:var(--sky-light)}
+.tot-box.c{background:var(--pink-light)}
+.tot-box small{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:block}
+.tot-box b{font-family:var(--disp);font-size:20px;font-weight:800}
 
-/* overlays */
-.scrim{position:fixed;inset:0;background:rgba(5,34,92,.6);z-index:60;opacity:0;pointer-events:none;transition:.2s}
+.narr-card{margin-top:16px;background:var(--peach-light);border:var(--line);border-radius:22px;padding:16px}
+.narr-card p{font-size:14.5px;font-weight:600;line-height:1.45;margin:8px 0 12px}
+
+.tax-note{
+  margin-top:14px;padding:12px 15px;border-radius:18px;
+  background:var(--mint-light);border:var(--line);
+  font-size:13px;font-weight:600;line-height:1.4;
+}
+.tax-note b{font-family:var(--disp);text-transform:uppercase;font-size:12px;letter-spacing:.4px;margin-right:4px}
+
+/* Phase 3: TallyPrime Guide */
+.keyrow{
+  display:flex;align-items:center;gap:16px;
+  background:var(--mint);border:var(--line);border-radius:22px;padding:16px;
+}
+.keycap{
+  min-width:82px;height:74px;padding:0 12px;
+  border-radius:18px;background:var(--paper);border:var(--line);
+  color:var(--ink);display:grid;place-items:center;
+  font-family:var(--disp);font-weight:800;font-size:28px;
+  box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-2deg);
+}
+.keyrow .vn{font-family:var(--disp);font-weight:800;font-size:26px;line-height:1.05}
+.keyrow .vs{font-size:13px;font-weight:600;opacity:.82;margin-top:2px}
+
+.ledgers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.tk{
+  padding:11px 14px;background:var(--cream);
+  border:var(--line);border-radius:16px;
+}
+.tk b{display:block;font-size:14px;font-weight:700;word-break:break-word}
+.tk span{
+  display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:var(--peach-light);border:1px solid var(--ink);
+}
+
+ol.steps{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px}
+ol.steps li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 13px;background:var(--cream);border:var(--line);border-radius:16px;
+}
+ol.steps .n{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--pink);border:var(--line);color:var(--ink);
+  display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:13.5px;
+}
+ol.steps span.t{padding-top:2px;font-size:14px;font-weight:600}
+
+.bubble{
+  margin-top:14px;padding:14px 16px;
+  background:var(--sky-light);border:var(--line);border-radius:18px;
+}
+.bubble p{font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.4}
+
+/* Phase 4: History */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.hc{
+  position:relative;cursor:pointer;padding:15px 16px;
+  background:var(--paper);border:var(--line);border-radius:20px;
+  box-shadow:0 3px 0 rgba(26,26,26,.12);
+  transition:.14s;
+}
+.hc:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink);background:var(--cream)}
+.hc p{
+  font-size:14px;font-weight:700;padding-right:28px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.hc .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.chipv{
+  font-family:var(--disp);font-weight:700;font-size:12px;
+  padding:3px 10px;border-radius:999px;background:var(--mint-light);border:1.2px solid var(--ink);
+}
+.hc .amt{font-family:var(--disp);font-weight:800;font-size:17px;color:var(--ink)}
+.hc .d{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+.del{position:absolute;top:10px;right:10px;color:var(--muted);padding:5px;border-radius:50%}
+.del:hover{color:var(--bad);background:var(--pink-light)}
+.none{
+  grid-column:1/-1;text-align:center;padding:34px 16px;
+  background:var(--paper);border:1.5px dashed rgba(26,26,26,.35);border-radius:22px;
+  font-size:15px;font-weight:600;color:var(--muted);
+}
+.cnt{
+  display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;
+  border-radius:999px;background:var(--paper);border:var(--line);
+  font-size:14px;font-weight:800;vertical-align:middle;margin-left:4px;
+}
+
+/* Bottom Navigation Bar (Peach, matching LingoLink) */
+nav{
+  position:fixed;z-index:40;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  width:min(480px,calc(100vw - 24px));
+  display:flex;gap:4px;padding:7px;
+  border-radius:26px;background:var(--peach);
+  border:var(--line);
+  box-shadow:0 8px 24px rgba(26,26,26,.18);
+}
+nav button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 4px;border-radius:18px;
+  color:var(--ink);font-family:var(--disp);font-weight:700;font-size:12px;line-height:1.1;
+  opacity:.72;transition:.15s;
+}
+nav button.on{
+  background:var(--paper);opacity:1;
+  border:var(--line);box-shadow:0 2px 0 var(--ink);
+  transform:translateY(-2px);
+}
+nav button.lock{opacity:.42}
+nav svg.ic{width:20px;height:20px}
+
+/* Overlays */
+.scrim{position:fixed;inset:0;background:rgba(26,26,26,.45);z-index:60;opacity:0;pointer-events:none;transition:.2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.modal{position:fixed;z-index:70;left:50%;top:50%;width:min(440px,calc(100vw - 28px));transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.22s;
-  background:var(--cream);border:2.5px solid var(--blue);border-radius:26px;box-shadow:6px 6px 0 var(--blue);padding:20px;display:grid;gap:12px}
+.modal{
+  position:fixed;z-index:70;left:50%;top:50%;width:min(440px,calc(100vw - 28px));
+  transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.2s;
+  background:var(--cream);border:var(--line);border-radius:26px;
+  box-shadow:6px 6px 0 var(--ink);padding:22px;display:grid;gap:12px;
+}
 .modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal h3{font-family:var(--disp);font-weight:400;font-size:28px;color:var(--blue)}
-.modal p{font-size:13.5px;opacity:.85}
-.loading{position:fixed;inset:0;z-index:80;background:rgba(253,247,223,.93);display:grid;place-items:center;text-align:center}
-.loading .coin{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;border:4px solid var(--blue);background:var(--yellow);display:grid;place-items:center;font-family:var(--disp);font-size:42px;color:var(--blue);animation:flip 1s ease-in-out infinite}
-@keyframes flip{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}}
-.loading p{font-family:var(--hand);font-weight:700;font-size:26px;color:var(--blue)}
-.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;max-width:calc(100vw - 32px);
-  background:var(--navy);color:var(--cream);font-family:var(--hand);font-weight:700;font-size:19px;padding:8px 18px;border-radius:999px;border:2px solid var(--yellow);opacity:0;pointer-events:none;transition:.25s}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.foot{padding:0 22px;text-align:center;font-size:11.5px;opacity:.6}
-.wiggle{animation:wig 3.2s ease-in-out infinite}
-@keyframes wig{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.modal h3{font-family:var(--disp);font-weight:800;font-size:24px}
+.modal p{font-size:13.5px;color:var(--muted);font-weight:500}
 
+.loading{
+  position:fixed;inset:0;z-index:80;background:rgba(248,244,237,.92);
+  display:grid;place-items:center;text-align:center;
+}
+.loading .coin{
+  width:68px;height:68px;border-radius:50%;margin:0 auto 12px;
+  border:2px solid var(--ink);background:var(--peach);
+  display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:34px;
+  box-shadow:3px 3px 0 var(--ink);
+  animation:bob .9s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.loading p{font-family:var(--disp);font-weight:700;font-size:20px}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);z-index:90;max-width:calc(100vw - 32px);
+  background:var(--ink);color:var(--cream);
+  font-family:var(--disp);font-weight:600;font-size:14.5px;
+  padding:9px 18px;border-radius:999px;border:1.5px solid var(--ink);
+  opacity:0;pointer-events:none;transition:.2s;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.foot{padding:20px 22px 6px;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:640px){
   body{padding:0}
-  .app{border-radius:0;min-height:100vh}
-  .screen{padding:4px 16px 20px}
+  .app{border-radius:0;border:0;min-height:100vh}
   .top{padding-left:16px;padding-right:16px}
+  .wave-bg{padding:0 16px 18px}
+  .content{padding:16px 16px 0}
   .opts{grid-template-columns:1fr}
   .hgrid{grid-template-columns:1fr}
+  .tax-strip{grid-template-columns:1fr}
+  .hero-art{width:84px;height:84px;border-radius:20px}
+  .hero-art svg{width:54px;height:54px}
+  h2.title{font-size:27px}
   .btnrow .btn{flex:1}
-  h2.title{font-size:34px}
-  .jl{gap:10px} .jl.cr{padding-left:14px}
-  .ja{font-size:20px}
-  .paper{padding-left:40px;padding-right:12px}
-  .keycap{min-width:76px;height:76px;font-size:38px}
+  .jl{gap:9px}
+  .jl.cr{padding-left:10px}
+  .keycap{min-width:68px;height:64px;font-size:22px}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></svg>
 
 <div class="app">
-  <div class="top">
-    <div class="word">Journal<i>.</i>Tally</div>
-    <button class="pillbtn" onclick="toggleModal()" aria-label="AI key settings"><span class="dot" id="apiDot"></span><span id="apiLabel">Offline</span></button>
-  </div>
 
-  <!-- PHASE 1 -->
+  <!-- PHASE 1: TELL -->
   <section class="screen s1 on" data-p="1">
-    <span class="phase">phase 1 of 4 · tell me</span>
-    <div class="hero">
-      <div class="blob"></div>
-      <svg class="dd wiggle" viewBox="0 0 210 170"><g>
-        <path d="M34 62 L130 54 L138 134 L42 142 Z" fill="#fffdf2"/>
-        <path d="M34 62 L42 142"/><path d="M56 82 L116 77 M58 98 L120 93 M60 114 L104 110"/>
-        <circle cx="160" cy="52" r="24" fill="#ffe58a"/>
-        <path d="M150 43h20M150 52h20M152 43q16-2 16 9t-16 8l16 14" stroke-width="3"/>
-        <path d="M124 134 L172 84 L184 96 L136 146 L120 148 Z" fill="#ffd3cd" class="rd"/>
-        <path d="M172 84 l12 12" class="rd"/>
-        <path d="M22 28l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" class="rd" fill="#fffdf2"/>
-        <path d="M160 138q8-11 16 0t16 0" class="rd"/>
-      </g></svg>
-      <div class="note l">dr = in<br>cr = out!</div>
-      <div class="note r">made easy ♡</div>
-    </div>
-    <h2 class="title">What happened today?</h2>
-    <p class="sub">Say it in English or Hinglish. I'll turn it into a journal and Tally steps.</p>
-
-    <div class="bluecard">
-      <label class="cl" for="tx">Your transaction</label>
-      <textarea id="tx" placeholder="e.g. Paid office rent ₹25,000 by HDFC bank transfer"></textarea>
-      <div class="eyebrow" style="margin-top:14px">Try one of these</div>
-      <div class="tiles">
-        <button class="tile" data-ex="Paid office rent ₹25,000 by HDFC bank transfer">Rent ₹25,000</button>
-        <button class="tile" data-ex="Sold goods to Mehta Traders for ₹59,000 incl. 18% GST on credit">Credit sale + GST</button>
-        <button class="tile" data-ex="Withdrew ₹10,000 cash from SBI ATM for petty cash">Cash withdrawal</button>
-        <button class="tile" data-ex="Purchased laptop for ₹65,000 + 18% GST from Croma on credit">Laptop purchase</button>
-        <button class="tile" data-ex="Rajesh se ₹40,000 NEFT se receive hua purane bill ke against">Hinglish receipt</button>
+    <div class="wave-bg">
+      <div class="top" style="padding-left:0;padding-right:0">
+        <div class="brand">
+          <div class="brand-ic">₹</div>
+          <div class="word">Journal<i>.</i>Tally</div>
+        </div>
+        <button class="pillbtn" onclick="toggleModal()" aria-label="AI key settings">
+          <span class="dot" id="apiDot"></span><span id="apiLabel">Offline</span>
+        </button>
+      </div>
+      <div class="phase-row">
+        <span class="phase">Step 1 of 4 · Describe</span>
+        <span class="sticker">DR = IN · CR = OUT</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h2 class="title">What happened today?</h2>
+          <p class="sub">Write it in English or Hinglish. Get balanced journal entries, TDS &amp; GST splits, and exact TallyPrime steps.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="12" width="44" height="56" rx="8" fill="#fdf0e5"/>
+            <line x1="24" y1="26" x2="48" y2="26"/>
+            <line x1="24" y1="36" x2="44" y2="36"/>
+            <line x1="24" y1="46" x2="38" y2="46"/>
+            <circle cx="56" cy="54" r="14" fill="#89cbb6"/>
+            <path d="M51 49h10M51 54h10M52 49q7-1 7 4.5t-7 4l7 6" stroke-width="2.3"/>
+          </svg>
+        </div>
       </div>
     </div>
 
-    <div class="cardc" style="margin-top:20px">
-      <button class="togg" onclick="toggleOpts()"><span data-i="sliders"></span><span id="optTxt">Extra details (date, ref no., GST)</span></button>
-      <div id="opts" class="opts hidden">
-        <div class="field"><label for="txDate">Voucher date</label><input type="date" id="txDate"></div>
-        <div class="field"><label for="txRef">Invoice / Ref no.</label><input type="text" id="txRef" placeholder="INV-2026-042"></div>
-        <div class="field"><label for="gstMode">GST mode</label>
-          <select id="gstMode"><option>Auto-detect</option><option>Intra-state (CGST + SGST)</option><option>Inter-state (IGST)</option><option>No GST / Exempt</option></select></div>
+    <div class="content">
+      <div class="panel stacked">
+        <div class="eyebrow dark">Your transaction <span style="font-size:11px;color:var(--muted)">Ctrl + Enter to convert</span></div>
+        <textarea id="tx" placeholder="e.g. Paid CA fees ₹50,000 + 18% GST less 10% TDS by HDFC bank"></textarea>
+        <div class="eyebrow" style="margin-top:14px">Quick examples</div>
+        <div class="tiles">
+          <button class="tile tax" data-ex="Paid CA fees ₹50,000 + 18% GST less 10% TDS by HDFC bank">CA fees + GST + TDS</button>
+          <button class="tile tax" data-ex="Paid TDS payable ₹10,000 via HDFC bank challan">Pay TDS to govt</button>
+          <button class="tile tax" data-ex="Paid GST ₹12,000 via SBI bank">Pay GST</button>
+          <button class="tile tax" data-ex="Paid contractor bill ₹40,000 less 2% TDS via ICICI bank">194C TDS (2%)</button>
+          <button class="tile tax" data-ex="Paid GTA freight ₹10,000 under RCM @ 5% GST by cash">RCM freight</button>
+          <button class="tile tax" data-ex="Received ₹45,000 from ABC Ltd after 10% TDS deduction by NEFT">TDS receivable</button>
+          <button class="tile" data-ex="Paid office rent ₹25,000 by HDFC bank transfer">Rent ₹25k</button>
+          <button class="tile" data-ex="Sold goods to Mehta Traders for ₹59,000 incl. 18% GST on credit">Credit sale + GST</button>
+          <button class="tile" data-ex="Purchased laptop for ₹65,000 + 18% GST from Croma on credit">Laptop + GST</button>
+          <button class="tile" data-ex="Paid advance tax ₹25,000 via HDFC bank">Advance tax</button>
+        </div>
       </div>
-    </div>
 
-    <div id="err" class="err hidden"><span data-i="alert"></span><div id="errMsg"></div></div>
+      <div class="panel" style="margin-top:18px">
+        <button class="togg" onclick="toggleOpts()">
+          <span class="togg-left"><span data-i="sliders"></span><span id="optTxt">Extra details (date, ref no., GST mode)</span></span>
+          <span class="badge-pill">Optional</span>
+        </button>
+        <div id="opts" class="opts hidden">
+          <div class="field"><label for="txDate">Voucher date</label><input type="date" id="txDate"></div>
+          <div class="field"><label for="txRef">Invoice / Challan / Ref no.</label><input type="text" id="txRef" placeholder="INV-2026-042"></div>
+          <div class="field"><label for="gstMode">GST mode</label>
+            <select id="gstMode">
+              <option>Auto-detect</option>
+              <option>Intra-state (CGST + SGST)</option>
+              <option>Inter-state (IGST)</option>
+              <option>No GST / Exempt</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-    <div class="btnrow">
-      <button class="ghost" onclick="clearForm()">clear</button>
-      <button id="go" class="btn grow" onclick="convert()">Make my journal <span data-i="arrow"></span></button>
+      <div class="tax-strip">
+        <div class="tax-mini m"><b>TDS on Base Only</b>When GST + TDS apply together, TDS is cut on the taxable value excluding GST.</div>
+        <div class="tax-mini p"><b>FY 2026-27 Sections</b>Shows legacy 194-series alongside Income-tax Act, 2025 (Sec 392/393) hints.</div>
+        <div class="tax-mini s"><b>RCM &amp; Tax Payments</b>Supports GST payment, TDS challan deposit, Advance Tax, and Professional Tax.</div>
+      </div>
+
+      <div id="err" class="err hidden"><span data-i="alert"></span><div id="errMsg"></div></div>
+
+      <div class="btnrow">
+        <button class="ghost" onclick="clearForm()">Clear</button>
+        <button id="go" class="btn grow" onclick="convert()">Make my journal <span data-i="arrow"></span></button>
+      </div>
     </div>
   </section>
 
-  <!-- PHASE 2 -->
+  <!-- PHASE 2: JOURNAL -->
   <section class="screen s2" data-p="2">
-    <span class="phase">phase 2 of 4 · the journal</span>
-    <div class="hero" style="height:170px">
-      <div class="blob"></div>
-      <svg class="dd wiggle" viewBox="0 0 210 170" style="width:190px"><g>
-        <path d="M105 28V138M70 140H140"/><circle cx="105" cy="24" r="8" fill="#ffe58a"/>
-        <path d="M34 54Q105 40 176 54"/>
-        <path d="M34 54L18 100H50Z" fill="#fffdf2"/><path d="M14 100Q34 122 54 100" fill="#fffdf2"/>
-        <path d="M176 54L160 100H192Z" fill="#fffdf2" class="rd"/><path d="M156 100Q176 122 196 100" fill="#fffdf2" class="rd"/>
-        <path d="M26 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="rd"/>
-      </g></svg>
-      <div class="note r" style="bottom:8px">both sides<br>must match!</div>
+    <div class="wave-bg">
+      <div class="top" style="padding-left:0;padding-right:0">
+        <div class="brand">
+          <div class="brand-ic">₹</div>
+          <div class="word">Journal<i>.</i>Tally</div>
+        </div>
+        <button class="pillbtn" onclick="toggleModal()">
+          <span class="dot" id="apiDot2"></span><span id="apiLabel2">Offline</span>
+        </button>
+      </div>
+      <div class="phase-row">
+        <span class="phase">Step 2 of 4 · Journal Entry</span>
+        <span class="sticker mint">Double Entry</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h2 class="title">Your balanced entry</h2>
+          <p class="sub" id="jSub">Check the debit, credit, and tax split before posting.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="40" y1="16" x2="40" y2="62"/>
+            <line x1="24" y1="62" x2="56" y2="62"/>
+            <line x1="16" y1="26" x2="64" y2="26"/>
+            <path d="M16 26 L9 44 H23 Z" fill="#b4d2ec"/>
+            <path d="M64 26 L57 44 H71 Z" fill="#f6c29d"/>
+            <circle cx="40" cy="14" r="5" fill="#89cbb6"/>
+          </svg>
+        </div>
+      </div>
     </div>
-    <h2 class="title">Your double entry</h2>
-    <p class="sub" id="jSub">Debit what comes in, credit what goes out.</p>
 
-    <div class="paper">
-      <div class="jhead"><span class="date" id="dateBadge"></span><span id="balBadge" class="stampb"></span></div>
-      <div id="jBody"></div>
-      <div class="tots"><div><small>Total debit</small><b id="tDr"></b></div><div class="c"><small>Total credit</small><b id="tCr"></b></div></div>
-    </div>
+    <div class="content">
+      <div class="panel stacked">
+        <div class="jhead">
+          <span class="date" id="dateBadge"></span>
+          <span id="balBadge" class="stampb"></span>
+        </div>
+        <div id="jBody"></div>
+        <div class="tots">
+          <div class="tot-box"><small>Total Debit</small><b id="tDr"></b></div>
+          <div class="tot-box c"><small>Total Credit</small><b id="tCr"></b></div>
+        </div>
+      </div>
 
-    <div class="sticky">
-      <div class="eyebrow dk">Narration (copy-paste into Tally)</div>
-      <p id="narr"></p>
-      <button class="btn sm alt" onclick="copyNarr()"><span data-i="copy"></span>Copy</button>
-    </div>
+      <div id="taxNote" class="tax-note hidden"></div>
 
-    <div class="btnrow">
-      <button class="ghost" onclick="goto(1)">← edit</button>
-      <button class="btn grow" onclick="goto(3)">Show Tally steps <span data-i="arrow"></span></button>
+      <div class="narr-card">
+        <div class="eyebrow dark">Narration (copy-paste into Tally)</div>
+        <p id="narr"></p>
+        <button class="btn sm alt" onclick="copyNarr()"><span data-i="copy"></span>Copy narration</button>
+      </div>
+
+      <div class="btnrow">
+        <button class="ghost" onclick="goto(1)">← Edit</button>
+        <button class="btn peach grow" onclick="goto(3)">Show Tally steps <span data-i="arrow"></span></button>
+      </div>
     </div>
   </section>
 
-  <!-- PHASE 3 -->
+  <!-- PHASE 3: TALLY -->
   <section class="screen s3" data-p="3">
-    <span class="phase">phase 3 of 4 · in tally</span>
-    <div class="hero" style="height:170px">
-      <div class="blob"></div>
-      <svg class="dd wiggle" viewBox="0 0 210 170" style="width:190px"><g>
-        <rect x="20" y="50" width="170" height="90" rx="16" fill="#fffdf2"/>
-        <path d="M40 74h14M66 74h14M92 74h14M118 74h14M144 74h14M40 96h14M66 96h14M92 96h14M118 96h14M144 96h14M64 120h82"/>
-        <rect x="160" y="62" width="22" height="22" rx="6" fill="#ffd3cd" class="rd"/>
-        <path d="M30 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="rd"/><path d="M168 24q8-10 16 0t16 0" class="rd"/>
-      </g></svg>
-      <div class="note l" style="top:10px">type it<br>like this</div>
+    <div class="wave-bg">
+      <div class="top" style="padding-left:0;padding-right:0">
+        <div class="brand">
+          <div class="brand-ic">₹</div>
+          <div class="word">Journal<i>.</i>Tally</div>
+        </div>
+        <button class="pillbtn" onclick="toggleModal()">
+          <span class="dot" id="apiDot3"></span><span id="apiLabel3">Offline</span>
+        </button>
+      </div>
+      <div class="phase-row">
+        <span class="phase">Step 3 of 4 · TallyPrime</span>
+        <span class="sticker pink">Shortcut Ready</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h2 class="title">TallyPrime guide</h2>
+          <p class="sub">Follow the voucher shortcut, check ledger groups, and save with Ctrl+A.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="22" width="60" height="36" rx="9" fill="#fdf0e5"/>
+            <line x1="20" y1="34" x2="26" y2="34"/>
+            <line x1="34" y1="34" x2="40" y2="34"/>
+            <line x1="48" y1="34" x2="60" y2="34"/>
+            <line x1="20" y1="46" x2="60" y2="46"/>
+          </svg>
+        </div>
+      </div>
     </div>
-    <h2 class="title">TallyPrime guide</h2>
-    <p class="sub">Follow the keys, tap save, done.</p>
 
-    <div class="tallycard">
-      <div class="keyrow"><div class="keycap" id="vKey">F5</div><div><div class="vn" id="vName">Payment</div><div class="vs">voucher to open</div></div></div>
+    <div class="content">
+      <div class="keyrow">
+        <div class="keycap" id="vKey">F5</div>
+        <div>
+          <div class="vn" id="vName">Payment</div>
+          <div class="vs">Voucher to open in Gateway of Tally</div>
+        </div>
+      </div>
 
-      <div class="eyebrow" style="margin-top:20px">Ledger tickets <span style="opacity:.7">(create if missing)</span></div>
-      <div id="ledgers" class="ledgers"></div>
+      <div class="panel" style="margin-top:16px">
+        <div class="eyebrow dark">Ledgers required (create if missing)</div>
+        <div id="ledgers" class="ledgers"></div>
+      </div>
 
-      <div class="eyebrow" style="margin-top:20px">Screen flow</div>
-      <ol id="steps" class="steps"></ol>
+      <div class="panel" style="margin-top:16px">
+        <div class="eyebrow dark">Screen flow</div>
+        <ol id="steps" class="steps"></ol>
+        <div class="bubble">
+          <div class="eyebrow dark">Pro tip &amp; tax compliance</div>
+          <p id="tip"></p>
+        </div>
+      </div>
 
-      <div class="bubble"><div class="eyebrow dk">Pro tip</div><p id="tip"></p></div>
-    </div>
-
-    <div class="btnrow">
-      <button class="btn alt sm" onclick="copySteps()"><span data-i="copy"></span>Copy steps</button>
-      <button class="btn grow" onclick="goto(4)">All saved <span data-i="arrow"></span></button>
+      <div class="btnrow">
+        <button class="btn alt sm" onclick="copySteps()"><span data-i="copy"></span>Copy steps</button>
+        <button class="btn grow" onclick="goto(4)">Saved entries <span data-i="arrow"></span></button>
+      </div>
     </div>
   </section>
 
-  <!-- PHASE 4 -->
+  <!-- PHASE 4: SAVED -->
   <section class="screen s4" data-p="4">
-    <span class="phase">phase 4 of 4 · saved</span>
-    <div class="hero" style="height:170px">
-      <div class="blob"></div>
-      <svg class="dd wiggle" viewBox="0 0 210 170" style="width:190px"><g>
-        <path d="M50 22H150V132l-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8Z" fill="#fffdf2"/>
-        <path d="M68 48H132M68 68H132M68 88H112"/>
-        <circle cx="154" cy="104" r="22" fill="#ffe58a" class="rd"/><path d="M154 90v14l9 6" class="rd"/>
-        <path d="M24 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="rd"/>
-      </g></svg>
-      <div class="note r" style="bottom:6px">your last 50<br>entries</div>
+    <div class="wave-bg">
+      <div class="top" style="padding-left:0;padding-right:0">
+        <div class="brand">
+          <div class="brand-ic">₹</div>
+          <div class="word">Journal<i>.</i>Tally</div>
+        </div>
+        <button class="pillbtn" onclick="toggleModal()">
+          <span class="dot" id="apiDot4"></span><span id="apiLabel4">Offline</span>
+        </button>
+      </div>
+      <div class="phase-row">
+        <span class="phase">Step 4 of 4 · History</span>
+        <span class="sticker sky">Last 50</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h2 class="title">Saved entries <span class="cnt" id="hCount">0</span></h2>
+          <p class="sub">Tap any saved entry to revisit its journal lines or export everything to CSV.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="16" y="14" width="44" height="52" rx="8" fill="#ffffff"/>
+            <line x1="26" y1="28" x2="50" y2="28"/>
+            <line x1="26" y1="38" x2="46" y2="38"/>
+            <circle cx="54" cy="52" r="13" fill="#f4b6b1"/>
+            <path d="M54 46v6l4 3"/>
+          </svg>
+        </div>
+      </div>
     </div>
-    <h2 class="title">Saved entries <span class="cnt" id="hCount">0</span></h2>
-    <p class="sub">Tap one to open it again.</p>
-    <div id="hList" class="hgrid"></div>
-    <div class="btnrow">
-      <button class="ghost" onclick="clearHistory()">clear all</button>
-      <button class="btn alt sm" onclick="exportCSV()"><span data-i="download"></span>Export CSV</button>
-      <button class="btn grow" onclick="newEntry()">+ New entry</button>
+
+    <div class="content">
+      <div id="hList" class="hgrid"></div>
+      <div class="btnrow">
+        <button class="ghost" onclick="clearHistory()">Clear all</button>
+        <button class="btn alt sm" onclick="exportCSV()"><span data-i="download"></span>Export CSV</button>
+        <button class="btn grow" onclick="newEntry()">+ New entry</button>
+      </div>
     </div>
   </section>
 
-  <p class="foot">Verify GST/TDS rates, HSN/SAC codes and ledger groups with your CA before filing.</p>
+  <p class="foot">Verify GST/TDS rates, HSN/SAC codes, and Section 392/393 (Income-tax Act, 2025) thresholds with your CA before filing.</p>
 </div>
 
 <nav id="nav" aria-label="Phases">
@@ -351,15 +744,16 @@ nav svg.ic{width:22px;height:22px}
 <div id="scrim" class="scrim" onclick="closeAll()"></div>
 <div id="modal" class="modal" role="dialog" aria-label="Gemini API key">
   <h3>AI boost (optional)</h3>
-  <p>It works fully offline already. Paste a Gemini API key only if you want AI to read unusual transactions. The key stays in this browser.</p>
+  <p>The offline engine handles standard entries, GST, TDS, RCM, and tax payments. Paste a Gemini API key only if you want AI to parse complex multi-bill scenarios. It stays in your browser.</p>
   <input type="password" id="keyIn" placeholder="AIza..." autocomplete="off">
   <div class="btnrow" style="margin-top:4px">
-    <button class="ghost" onclick="clearKey()">use offline</button>
+    <button class="ghost" onclick="clearKey()">Use offline</button>
     <button class="btn sm" onclick="saveKey()">Save key</button>
   </div>
 </div>
-<div id="loading" class="loading hidden"><div><div class="coin">₹</div><p>counting the beans…</p></div></div>
+<div id="loading" class="loading hidden"><div><div class="coin">₹</div><p>Balancing your entry…</p></div></div>
 <div id="toast" class="toast"></div>
+
 <script>
 // ---------- Icons ----------
 const ICONS={
@@ -408,7 +802,7 @@ const MODEL="gemini-2.5-flash";
 let apiKey=load(KEY_STORE)||"", history=[], current=null, phase=1;
 
 function goto(n){
-  if((n===2||n===3)&&!current){toast("Describe a transaction first ✎");return;}
+  if((n===2||n===3)&&!current){toast("Describe a transaction first");return;}
   phase=n;
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",+s.dataset.p===n));
   refreshNav();
@@ -421,7 +815,7 @@ function refreshNav(){
     b.classList.toggle("lock",(n===2||n===3)&&!current);
   });
 }
-function newEntry(){clearForm();$("txDate").value=localDate();goto(1);setTimeout(()=>$("tx").focus(),350);}
+function newEntry(){clearForm();$("txDate").value=localDate();goto(1);setTimeout(()=>$("tx").focus(),300);}
 
 document.addEventListener("DOMContentLoaded",()=>{
   hydrate();
@@ -435,12 +829,19 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 // ---------- UI toggles ----------
-function toggleOpts(){const h=$("opts").classList.toggle("hidden");$("optTxt").textContent=h?"Extra details (date, ref no., GST)":"Hide extra details";}
+function toggleOpts(){const h=$("opts").classList.toggle("hidden");$("optTxt").textContent=h?"Extra details (date, ref no., GST mode)":"Hide extra details";}
 function clearForm(){$("tx").value="";$("txRef").value="";$("err").classList.add("hidden");}
 function showErr(m){$("errMsg").textContent=m;$("err").classList.remove("hidden");}
 function toggleModal(){const on=!$("modal").classList.contains("on");closeAll();if(on){$("keyIn").value=apiKey;$("modal").classList.add("on");$("scrim").classList.add("on");}}
 function closeAll(){["modal","scrim"].forEach(i=>$(i).classList.remove("on"));}
-function updateApiUI(){$("apiLabel").textContent=apiKey?"AI on":"Offline";$("apiDot").classList.toggle("on",!!apiKey);}
+function updateApiUI(){
+  const lbl=apiKey?"AI on":"Offline";
+  ["","2","3","4"].forEach(s=>{
+    const l=$("apiLabel"+s), d=$("apiDot"+s);
+    if(l)l.textContent=lbl;
+    if(d)d.classList.toggle("on",!!apiKey);
+  });
+}
 function saveKey(){apiKey=$("keyIn").value.trim();store(KEY_STORE,apiKey||null);updateApiUI();closeAll();toast(apiKey?"AI key saved":"Offline mode on");}
 function clearKey(){apiKey="";store(KEY_STORE,null);updateApiUI();closeAll();toast("Offline mode on");}
 
@@ -459,161 +860,494 @@ function extractAmount(text){
   return v>0?v:null;
 }
 function partyAfter(text,prep){
-  const m=text.match(new RegExp("\\b"+prep+"\\s+([A-Z][A-Za-z0-9&.']*(?:\\s+[A-Z&][A-Za-z0-9&.']*)*)"));
+  const m=text.match(new RegExp("\\b(?:"+prep+")\\s+([A-Z][A-Za-z0-9&.']*(?:\\s+[A-Z&][A-Za-z0-9&.']*)*)"));
   return m?m[1].trim():null;
 }
+const nice=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
+const RULE={rIn:"Debit what comes in",rOut:"Credit what goes out",pDr:"Debit the receiver",pCr:"Credit the giver",nDr:"Debit all expenses and losses",nCr:"Credit all incomes and gains"};
+const L=(n,d,c,t,r)=>({ledgerName:n,debit:r2(d),credit:r2(c),accountType:t,goldenRule:r});
+const DR={real:(n,a)=>L(n,a,0,"Real",RULE.rIn),pers:(n,a)=>L(n,a,0,"Personal",RULE.pDr),nom:(n,a)=>L(n,a,0,"Nominal",RULE.nDr)};
+const CR={real:(n,a)=>L(n,0,a,"Real",RULE.rOut),pers:(n,a)=>L(n,0,a,"Personal",RULE.pCr),nom:(n,a)=>L(n,0,a,"Nominal",RULE.nCr)};
+const lg=(name,group)=>({name,group});
+const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.name)&&s.add(x.name));};
 function gstLines(kind,amt,rate,inter){
   const inP=kind==="Input";
-  const mk=(n,a)=>({ledgerName:n,debit:inP?a:0,credit:inP?0:a,accountType:"Personal (Duties & Taxes)",
-    goldenRule:inP?"Debit the receiver (input tax credit)":"Credit the giver (tax liability)"});
+  const mk=(n,a)=>L(n,inP?a:0,inP?0:a,"Personal (Duties & Taxes)",inP?"Debit the receiver (input tax credit)":"Credit the giver (tax liability)");
   const lines=[],ledgers=[];
-  if(inter){const n=`${kind} IGST @${rate}%`;lines.push(mk(n,amt));ledgers.push({name:n,group:"Duties & Taxes"});}
+  if(inter){const n=`${kind} IGST @${rate}%`;lines.push(mk(n,amt));ledgers.push(lg(n,"Duties & Taxes"));}
   else{
     const h=r2(amt/2),h2=r2(amt-h),hr=+(rate/2).toFixed(2);
     const a=`${kind} CGST @${hr}%`,b=`${kind} SGST @${hr}%`;
-    lines.push(mk(a,h),mk(b,h2));ledgers.push({name:a,group:"Duties & Taxes"},{name:b,group:"Duties & Taxes"});
+    lines.push(mk(a,h),mk(b,h2));ledgers.push(lg(a,"Duties & Taxes"),lg(b,"Duties & Taxes"));
   }
   return {lines,ledgers};
 }
-function finish(lines,narration,guide){
-  return {journalLines:lines,totalDebit:r2(lines.reduce((s,l)=>s+l.debit,0)),totalCredit:r2(lines.reduce((s,l)=>s+l.credit,0)),narration,tallyGuide:guide};
+const flip=ls=>ls.map(l=>({...l,debit:l.credit,credit:l.debit,goldenRule:l.debit>0?"Credit the giver (input credit reversed)":"Debit the receiver (tax liability reduced)"}));
+function finish(lines,narration,guide,taxNote=""){
+  return {journalLines:lines,totalDebit:r2(lines.reduce((s,l)=>s+l.debit,0)),totalCredit:r2(lines.reduce((s,l)=>s+l.credit,0)),narration,tallyGuide:guide,taxNote};
 }
+const open=(k,n)=>["Go to Gateway of Tally > Vouchers.",`Press ${k} for ${n}.`];
+const SAVE="Add narration and press Ctrl+A to save.";
+const gd=(type,key,ledgers,steps,tip)=>({voucherType:type,shortcutKey:key,ledgersRequired:uniq(ledgers),steps,tip});
+function jGuide(lines,ledgers,tip){
+  const steps=[...open("F7","Journal")];
+  lines.forEach(l=>steps.push(l.debit>0?`Dr: select ${l.ledgerName} and enter ${inr(l.debit)}.`:`Cr: select ${l.ledgerName} and enter ${inr(l.credit)}.`));
+  steps.push(SAVE);
+  return gd("Journal","F7",ledgers,steps,tip);
+}
+function cashGuide(isPay,bc,lines,ledgers,tip,extra=[]){
+  const [k,n]=isPay?["F5","Payment"]:["F6","Receipt"];
+  const others=lines.filter(l=>l.ledgerName!==bc&&(isPay?l.debit>0:l.credit>0));
+  const crExtras=isPay?lines.filter(l=>l.ledgerName!==bc&&l.credit>0).map(l=>`Also credit ${l.ledgerName} with ${inr(l.credit)} (switch to Double Entry mode via Ctrl+H if needed).`):[];
+  const drExtras=!isPay?lines.filter(l=>l.ledgerName!==bc&&l.debit>0).map(l=>`Also debit ${l.ledgerName} with ${inr(l.debit)} (switch to Double Entry mode via Ctrl+H if needed).`):[];
+  return gd(n,k,ledgers,[...open(k,n),`In Account / Bank, select ${bc}.`,...others.map(l=>`Select ${l.ledgerName} and enter ${inr(isPay?l.debit:l.credit)}.`),...crExtras,...drExtras,...extra,SAVE],tip);
+}
+
 const EXPENSES=[
- [/rent/i,"Office Rent A/c","Indirect Expenses","Check TDS on rent (Sec 194-I) before paying; deduct if the yearly limit is crossed."],
- [/salar|wages?|payroll/i,"Salaries & Wages A/c","Indirect Expenses","Record TDS on salary (Sec 192) and PF/ESI separately if applicable."],
- [/electric|power bill/i,"Electricity Expenses A/c","Indirect Expenses","Keep the electricity bill as proof of expense."],
- [/internet|wifi|broadband|telephone|phone bill|mobile bill|recharge/i,"Telephone & Internet A/c","Indirect Expenses","Claim input GST only if the bill carries your GSTIN."],
- [/travel|conveyance|petrol|diesel|fuel|taxi|cab/i,"Travelling & Conveyance A/c","Indirect Expenses","Keep bills; personal travel is not a business expense."],
- [/stationery|office suppl/i,"Office Expenses A/c","Indirect Expenses","Small items can be grouped under Office Expenses."],
- [/repair|maintenance/i,"Repairs & Maintenance A/c","Indirect Expenses","Major repairs that extend asset life may need capitalising instead."],
- [/advertis|marketing|promotion/i,"Advertisement Expenses A/c","Indirect Expenses","Keep the vendor tax invoice for ITC."],
- [/professional|consult|audit|legal|ca fee/i,"Professional Fees A/c","Indirect Expenses","Check TDS on professional fees (Sec 194J) before paying."],
- [/insurance/i,"Insurance A/c","Indirect Expenses","Keep the policy copy; check whether GST ITC is allowed."],
- [/bank charge|interest/i,"Bank Charges / Interest A/c","Indirect Expenses","Match this with your bank statement."]
+ [/rent/,"Rent A/c","Rent","TDS Sec 194-I / Sec 393(1) (FY 2026-27): 10% for building/land, 2% for plant/machinery if rent crosses ₹50,000/month (₹6L/FY)."],
+ [/salar|wages?|payroll/,"Salaries & Wages A/c","Salary","Deduct TDS u/s 192 / Sec 392 as per employee slab rates; book PF/ESI separately if applicable."],
+ [/electric|power bill/,"Electricity Expenses A/c","Electricity","Keep the electricity bill as proof of expense."],
+ [/telephone|phone bill|mobile bill|internet|wifi|broadband|recharge/,"Telephone & Internet A/c","Telephone","Claim input GST only if the invoice shows your GSTIN."],
+ [/travel|conveyance|petrol|diesel|fuel|taxi|\bcab\b/,"Travelling & Conveyance A/c","Travelling","Keep bills; personal travel is not an allowable business expense."],
+ [/stationery|office suppl/,"Stationery A/c","Stationery","Small items can be grouped under Office Expenses."],
+ [/repair|maintenance/,"Repairs & Maintenance A/c","Repairs","Major repairs that extend an asset's life may need capitalising instead."],
+ [/advertis|marketing|promotion/,"Advertisement Expenses A/c","Advertisement","Keep the vendor tax invoice for ITC; check TDS u/s 194C/194J if contract/creative work."],
+ [/professional|consult|audit|legal|ca fee/,"Professional Fees A/c","Professional Fees","TDS Sec 194J / Sec 393(1): 10% for professional fees (2% for technical services) above ₹50,000/FY."],
+ [/contractor|sub[- ]?contract|labour|freight|transport|\bgta\b/,"Contract / Freight Expenses A/c","Contract","TDS Sec 194C / Sec 393(1): 1% for Individual/HUF, 2% for others (above ₹30,000 single or ₹1,00,000/FY)."],
+ [/insurance/,"Insurance A/c","Insurance","Keep the policy copy; check ITC eligibility under GST Sec 17(5)."],
+ [/bank charge/,"Bank Charges A/c","Bank Charges","Match this with your bank statement."],
+ [/interest/,"Interest Paid A/c","Interest","Check TDS u/s 194A / Sec 393(1) if paying interest above the threshold."],
+ [/commission|brokerage/,"Commission Paid A/c","Commission","TDS Sec 194H / Sec 393(1): 2% above ₹20,000/FY."]
 ];
+const INCOMES=[
+ [/interest/,"Interest Received A/c","Interest"],
+ [/commission|brokerage/,"Commission Received A/c","Commission"],
+ [/dividend/,"Dividend Received A/c","Dividend"],
+ [/rent/,"Rent Received A/c","Rent"],
+ [/\bfees?\b|consultancy|service income/,"Fees Income A/c","Fees"],
+ [/\bincome\b/,"Other Income A/c","Income"]
+];
+const BANKS=[["hdfc","HDFC Bank A/c"],["sbi","SBI Bank A/c"],["icici","ICICI Bank A/c"],["axis","Axis Bank A/c"],["kotak","Kotak Bank A/c"],["pnb","PNB Bank A/c"],["yes bank","Yes Bank A/c"],["bob","Bank of Baroda A/c"]];
+const ASSET=/laptop|computer|printer|furniture|machinery|machine|vehicle|\bcar\b|\bbike\b|scooter|air conditioner|\bac\b|mobile phone|equipment|building|\bland\b|\bplant\b/;
 
 function parseOffline(text,gstMode,refNo){
   const lower=text.toLowerCase();
+  const has=r=>r.test(lower);
   const amount=extractAmount(text);
   if(!amount)throw new Error("I couldn't find an amount. Please include one, for example ₹25,000.");
 
-  const rm=lower.match(/(\d+(?:\.\d+)?)\s*%\s*gst/)||lower.match(/gst\s*(?:@|of)?\s*(\d+(?:\.\d+)?)\s*%/)||lower.match(/@\s*(\d+(?:\.\d+)?)\s*%/);
+  // GST parsing
+  const gstWord=has(/gst/);
+  const rm=lower.match(/(\d+(?:\.\d+)?)\s*%\s*(?:i|c|s)?gst/)||lower.match(/(?:i|c|s)?gst\s*(?:@|of)?\s*(\d+(?:\.\d+)?)\s*%/)||(gstWord?lower.match(/@\s*(\d+(?:\.\d+)?)\s*%/):null);
   const rate=gstMode==="No GST / Exempt"?0:(rm?parseFloat(rm[1]):0);
-  const incl=/\bincl|inclusive|including/.test(lower);
-  const inter=gstMode.includes("IGST")||/\bigst\b|inter[- ]?state/.test(lower);
-
+  const incl=has(/\bincl|inclusive|including/);
+  const inter=gstMode.includes("IGST")||has(/\bigst\b|inter[- ]?state/);
   let base=amount,gst=0,total=amount;
   if(rate>0){
     if(incl){base=r2(amount/(1+rate/100));gst=r2(amount-base);}
     else{gst=r2(amount*rate/100);total=r2(amount+gst);}
   }
 
-  // Bank / Cash
-  let bank=null;
-  if(/\bhdfc\b/.test(lower))bank="HDFC Bank A/c";
-  else if(/\bsbi\b/.test(lower))bank="SBI Bank A/c";
-  else if(/\bicici\b/.test(lower))bank="ICICI Bank A/c";
-  else if(/\baxis\b/.test(lower))bank="Axis Bank A/c";
-  else if(/\bkotak\b/.test(lower))bank="Kotak Bank A/c";
-  else if(/\b(bank|neft|rtgs|upi|imps|cheque|check|online|transfer|gpay|phonepe|paytm)\b/.test(lower))bank="Bank A/c";
-  const cashWord=/\bcash\b/.test(lower);
-  const bc=bank||"Cash A/c", bcg=bank?"Bank Accounts":"Cash-in-Hand";
+  // TDS parsing
+  const hasTds=has(/\btds\b/);
+  const tdsRateMatch=lower.match(/(?:less|deduct(?:ing)?|after|@|minus)?\s*(\d+(?:\.\d+)?)\s*%\s*tds/)||lower.match(/tds\s*(?:@|of|at)?\s*(\d+(?:\.\d+)?)\s*%/);
+  const tdsAmtMatch=lower.match(/(?:less|deduct(?:ing)?|after|minus)\s*(?:₹|rs\.?|inr)?\s*(\d+(?:,\d+)*(?:\.\d+)?)\s*tds/);
+  const tdsRate=tdsRateMatch?parseFloat(tdsRateMatch[1]):0;
+  let tdsAmt=0;
+  if(tdsRate>0){
+    // Crucially: TDS is deducted on base taxable value excluding GST
+    tdsAmt=r2(base*tdsRate/100);
+  }else if(tdsAmtMatch){
+    tdsAmt=parseFloat(tdsAmtMatch[1].replace(/,/g,""));
+  }
+
   const sfx=refNo?` (Ref: ${refNo})`:"";
   const rateTxt=rate>0?` with ${rate}% GST`:"";
 
-  // 1. Contra
-  if(/\bwithdr\w*|\batm\b|petty cash|\bdeposit\w*/.test(lower)){
-    const dep=/\bdeposit/.test(lower);
-    const b=bank||"Bank A/c";
-    const dr=dep?b:"Cash A/c", cr=dep?"Cash A/c":b;
-    const drg=dep?"Bank Accounts":"Cash-in-Hand", crg=dep?"Cash-in-Hand":"Bank Accounts";
-    return finish([
-      {ledgerName:dr,debit:amount,credit:0,accountType:"Real",goldenRule:"Debit what comes in"},
-      {ledgerName:cr,debit:0,credit:amount,accountType:"Real",goldenRule:"Credit what goes out"}],
-      `Being cash ${dep?"deposited into":"withdrawn from"} ${b}${sfx}.`,
-      {voucherType:"Contra",shortcutKey:"F4",ledgersRequired:[{name:dr,group:drg},{name:cr,group:crg}],
-       steps:["Go to Gateway of Tally > Vouchers.","Press F4 for Contra.","Press F2 and set the voucher date.",
-        `In Account, select ${dr} (Dr).`,`Under Particulars, select ${cr} (Cr) and enter ${inr(amount)}.`,"Add narration and press Ctrl+A to save."],
-       tip:"Use Contra only for cash-to-bank, bank-to-cash and bank-to-bank movements."});
+  // Bank / cash
+  const found=BANKS.filter(b=>new RegExp("\\b"+b[0]+"\\b").test(lower)).sort((a,b)=>lower.search(new RegExp("\\b"+a[0]+"\\b"))-lower.search(new RegExp("\\b"+b[0]+"\\b"))).map(b=>b[1]);
+  const generic=has(/\b(bank|neft|rtgs|upi|imps|cheque|check|online|transfer|gpay|phonepe|paytm|challan)\b/);
+  const bank=found[0]||(generic?"Bank A/c":null);
+  const cashWord=has(/\bcash\b/);
+  const bc=bank||"Cash A/c", bcg=bank?"Bank Accounts":"Cash-in-Hand";
+  const payNow=!!bank||cashWord;
+  const credWord=has(/\bcredit\b|on account|udhar|\bbaki\b|\bbaaki\b/);
+  const asset=(lower.match(ASSET)||[])[0];
+  const goodsWord=has(/goods|material|stock|merchandise|raw|items/);
+  const cashLedgers=(...x)=>[...x,lg(bc,bcg)];
+
+  // ---- 1. STATUTORY TAX PAYMENTS: TDS Payable / GST Payable / Advance Tax / Income Tax / PT ----
+  if(has(/tds\s+payable|deposited\s+tds|tds\s+challan|paid\s+tds|pay\s+tds|challan\s+281/)){
+    const lines=[DR.pers("TDS Payable A/c",amount),CR.real(bc,amount)];
+    return finish(lines,`Being TDS deposited to the Government via ${bc}${sfx}.`,
+      cashGuide(true,bc,lines,cashLedgers(lg("TDS Payable A/c","Duties & Taxes")),
+        "In TallyPrime, press Ctrl+F (Autofill) > Stat Payment > TDS to pick the right section and period automatically. Due date is usually the 7th of the following month (30th April for March deductions)."),
+      "TDS deposited clears the Duties & Taxes liability; keep the CIN / Challan 281 receipt for quarterly TDS return filing.");
   }
 
-  // 2. Receipt
-  if(/receiv|\bmila\b|prapt|collected|got paid/.test(lower)&&!/\bsold\b/.test(lower)){
-    const p=(text.match(/^\s*([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)*)\s+(?:se|ne)\b/)||[])[1]||partyAfter(text,"from")||"Sundry Debtor";
-    return finish([
-      {ledgerName:bc,debit:amount,credit:0,accountType:"Real",goldenRule:"Debit what comes in"},
-      {ledgerName:p,debit:0,credit:amount,accountType:"Personal",goldenRule:"Credit the giver"}],
-      `Being amount received from ${p} via ${bc}${sfx}.`,
-      {voucherType:"Receipt",shortcutKey:"F6",ledgersRequired:[{name:bc,group:bcg},{name:p,group:"Sundry Debtors"}],
-       steps:["Go to Gateway of Tally > Vouchers.","Press F6 for Receipt.",`In Account, select ${bc}.`,
-        `Under Particulars, select ${p} and enter ${inr(amount)}.`,"In Bill-wise Details choose Against Ref to settle an old invoice, or On Account for an advance.","Add narration and press Ctrl+A to save."],
-       tip:"Using Against Ref keeps your Outstanding Receivables report accurate."});
+  if(has(/\b(?:paid|pay|deposited)\s+(?:output\s+|net\s+)?(?:c|s|i)?gst\b|gst\s+(?:payment|challan|payable)/)&&!has(/\+?\s*\d+\s*%\s*gst/)){
+    const gstLed=has(/\bcgst\b/)?"Output CGST A/c":has(/\bsgst\b/)?"Output SGST A/c":has(/\bigst\b/)?"Output IGST A/c":"GST Payable A/c";
+    const lines=[DR.pers(gstLed,amount),CR.real(bc,amount)];
+    return finish(lines,`Being ${gstLed.replace(" A/c","")} paid to the Government via ${bc}${sfx}.`,
+      cashGuide(true,bc,lines,cashLedgers(lg(gstLed,"Duties & Taxes")),
+        "In TallyPrime, use Payment (F5) with Ctrl+F > Stat Payment > GST. Always verify ITC set-off in GSTR-3B before paying cash so you don't overpay."),
+      "Ensure the payment matches your Electronic Cash Ledger challan (PMT-06) before GSTR-3B filing.");
   }
 
-  // 3. Sales
-  if(/\bsold\b|\bsale\b|\bsales\b|billed|invoice.*\bto\b/.test(lower)){
-    const p=partyAfter(text,"to");
-    const payNow=!!bank||cashWord;
-    const credit=/credit|on account|udhar|baki/.test(lower)||(!!p&&!payNow);
-    const dl=credit?(p||"Sundry Debtor"):bc, dg=credit?"Sundry Debtors":bcg;
-    const lines=[
-      {ledgerName:dl,debit:total,credit:0,accountType:credit?"Personal":"Real",goldenRule:credit?"Debit the receiver":"Debit what comes in"},
-      {ledgerName:"Sales A/c",debit:0,credit:base,accountType:"Nominal",goldenRule:"Credit all incomes and gains"}];
-    const ledgers=[{name:dl,group:dg},{name:"Sales A/c",group:"Sales Accounts"}];
-    if(gst>0){const g=gstLines("Output",gst,rate,inter);lines.push(...g.lines);ledgers.push(...g.ledgers);}
-    return finish(lines,`Being goods sold to ${dl}${rateTxt}${sfx}.`,
-      {voucherType:"Sales",shortcutKey:"F8",ledgersRequired:ledgers,
-       steps:["Go to Gateway of Tally > Vouchers.","Press F8 for Sales.","Press Ctrl+H (Change Mode) and pick As Voucher (or use Item Invoice for stock items).",
-        `Debit ${dl} with ${inr(total)}.`,`Credit Sales A/c with ${inr(base)}.`,
-        ...(gst>0?[`Credit the Output GST ledger(s), ${inr(gst)} in total.`]:[]),"Add narration and press Ctrl+A to save."],
-       tip:gst>0?"Enable GST in F11 Features so Output CGST/SGST can be auto-calculated in invoice mode.":"Press Alt+P to print the sales invoice right after saving."});
+  if(has(/advance tax/)){
+    const lines=[DR.real("Advance Tax A/c",amount),CR.real(bc,amount)];
+    return finish(lines,`Being advance income tax paid via ${bc}${sfx}.`,
+      cashGuide(true,bc,lines,cashLedgers(lg("Advance Tax A/c","Loans & Advances (Asset)")),
+        "Advance tax is an asset (not a P&L expense). It gets adjusted against the Income Tax Provision at year end."));
   }
 
-  // 4. Purchase
-  if(/purchas|bought|\bbuy\b/.test(lower)){
-    const am=lower.match(/laptop|computer|printer|furniture|machinery|machine|vehicle|\bcar\b|bike|\bac\b|mobile|phone|equipment/);
-    const asset=!!am;
-    const an=asset?am[0].trim().replace(/^\w/,c=>c.toUpperCase())+" A/c":"Purchase A/c";
-    const ag=asset?"Fixed Assets":"Purchase Accounts";
-    const p=partyAfter(text,"from");
-    const payNow=!!bank||cashWord;
-    const credit=/credit|on account|udhar|baki/.test(lower)||(!!p&&!payNow);
-    const cl=credit?(p||"Sundry Creditor"):bc, cg=credit?"Sundry Creditors":bcg;
-    const lines=[{ledgerName:an,debit:base,credit:0,accountType:asset?"Real":"Nominal",goldenRule:asset?"Debit what comes in":"Debit all expenses and losses"}];
-    const ledgers=[{name:an,group:ag},{name:cl,group:cg}];
+  if(has(/professional tax|\bpt\s+paid\b/)){
+    const lines=[DR.nom("Professional Tax A/c",amount),CR.real(bc,amount)];
+    return finish(lines,`Being professional tax paid via ${bc}${sfx}.`,
+      cashGuide(true,bc,lines,cashLedgers(lg("Professional Tax A/c","Indirect Expenses")),
+        "If deducted from employee salaries earlier, debit Professional Tax Payable (Duties & Taxes) instead of the expense account."));
+  }
+
+  if(has(/income tax/)&&has(/\bpaid\b|\bpay\b|deposited/)){
+    const lines=[DR.pers("Income Tax / Drawings A/c",amount),CR.real(bc,amount)];
+    return finish(lines,`Being income tax paid via ${bc}${sfx}.`,
+      cashGuide(true,bc,lines,cashLedgers(lg("Income Tax / Drawings A/c","Capital Account")),
+        "For a sole proprietor, personal income tax is treated as Drawings. For a company/firm, debit Provision for Income Tax."));
+  }
+
+  // ---- 2. REVERSE CHARGE MECHANISM (RCM) ----
+  if(has(/\brcm\b|reverse charge/)){
+    const eHead=EXPENSES.find(e=>e[0].test(lower));
+    const eName=eHead?eHead[1]:"RCM Expense A/c";
+    const lines=[DR.nom(eName,base),CR.real(bc,base)];
+    const ledgers=cashLedgers(lg(eName,"Indirect Expenses"));
+    const taxMsg=gst>0
+      ?`RCM GST of ${inr(gst)} (${rate}%) is NOT paid to the vendor. Pass an additional Journal (F7) entry with Ctrl+J (Stat Adjustment > Increase of Tax Liability): Dr Tax on RCM (Current Asset / Expense) ${inr(gst)}, Cr Output ${inter?"IGST":"CGST/SGST"} Payable ${inr(gst)}. Pay it in cash via GSTR-3B, then claim ITC if eligible.`
+      :"Under RCM, GST is paid directly to the government in cash (not to the supplier) via GSTR-3B.";
+    return finish(lines,`Being ${eName.replace(" A/c","").toLowerCase()} paid under Reverse Charge Mechanism (RCM) via ${bc}${sfx}.`,
+      cashGuide(true,bc,lines,ledgers,taxMsg),
+      taxMsg);
+  }
+
+  // ---- 3. TDS RECEIVABLE (Customer/client deducted TDS while paying us) ----
+  if(hasTds && has(/receiv|\bmila\b|prapt|from\s+/)){
+    const isAfter=has(/\bafter\b|\bless\b|net/);
+    const gross=isAfter&&tdsRate>0?r2(amount/(1-tdsRate/100)):(isAfter&&tdsAmt>0?r2(amount+tdsAmt):amount);
+    const actualTds=isAfter?(tdsRate>0?r2(gross-amount):tdsAmt):(tdsRate>0?r2(gross*tdsRate/100):tdsAmt);
+    const netBank=isAfter?amount:r2(gross-actualTds);
+    const p=partyAfter(text,"from")||"Sundry Debtor";
+    const lines=[DR.real(bc,netBank),DR.real("TDS Receivable A/c",actualTds),CR.pers(p,gross)];
+    return finish(lines,`Being amount received from ${p} after TDS deduction${tdsRate?` @${tdsRate}%`:""} via ${bc}${sfx}.`,
+      cashGuide(false,bc,lines,cashLedgers(lg("TDS Receivable A/c","Loans & Advances (Asset)"),lg(p,"Sundry Debtors")),
+        "Verify this TDS credit in Form 26AS / AIS on the Income Tax portal before claiming it in your ITR."),
+      `Gross bill settled: ${inr(gross)} | Bank received: ${inr(netBank)} | TDS Receivable (asset): ${inr(actualTds)}.`);
+  }
+
+  // ---- 4. TDS DEDUCTION ON EXPENSE PAYMENT (with or without GST!) ----
+  if(hasTds && tdsAmt>0){
+    const eHead=EXPENSES.find(e=>e[0].test(lower));
+    const eName=eHead?eHead[1]:"Professional / Contract Fees A/c";
+    const eTip=eHead?eHead[3]:"Verify the applicable TDS section (194C/194J/194-I/194H under legacy Act or Sec 393 under Income-tax Act, 2025).";
+    const secLabel=has(/rent/)?"194-I":has(/contractor|freight|labour|transport/)?"194C":has(/commission|brokerage/)?"194H":has(/salar|wages?/)?"192":has(/interest/)?"194A":"194J";
+    const tdsLedger=`TDS Payable (Sec ${secLabel}) A/c`;
+    const netPay=r2(total-tdsAmt);
+    const lines=[DR.nom(eName,base)];
+    const ledgers=[lg(eName,"Indirect Expenses"),lg(tdsLedger,"Duties & Taxes"),lg(bc,bcg)];
     if(gst>0){const g=gstLines("Input",gst,rate,inter);lines.push(...g.lines);ledgers.push(...g.ledgers);}
-    lines.push({ledgerName:cl,debit:0,credit:total,accountType:credit?"Personal":"Real",goldenRule:credit?"Credit the giver":"Credit what goes out"});
-    const useJournal=asset&&credit, usePayment=asset&&!credit;
-    const vt=useJournal?"Journal":usePayment?"Payment":"Purchase", vk=useJournal?"F7":usePayment?"F5":"F9";
-    const steps=["Go to Gateway of Tally > Vouchers.",`Press ${vk} for ${vt}.`];
-    if(vt==="Purchase")steps.push("Press Ctrl+H and pick As Voucher (or use Item Invoice for stock items).");
-    if(usePayment)steps.push(`In Account, select ${cl}.`,`Under Particulars, select ${an} and enter ${inr(base)}.`,...(gst>0?[`Add the Input GST ledger(s), ${inr(gst)} in total.`]:[]));
-    else steps.push(`Debit ${an} with ${inr(base)}.`,...(gst>0?[`Debit the Input GST ledger(s), ${inr(gst)} in total.`]:[]),`Credit ${cl} with ${inr(total)}.`);
-    steps.push("Enter the supplier invoice number and narration, then press Ctrl+A to save.");
-    return finish(lines,`Being ${an.replace(" A/c","").toLowerCase()} purchased from ${credit?cl:"supplier"}${rateTxt}${sfx}.`,
-      {voucherType:vt,shortcutKey:vk,ledgersRequired:ledgers,steps,
-       tip:asset?"Fixed assets belong under Fixed Assets, not Purchase A/c. Remember depreciation at year end.":"Keep the supplier tax invoice to claim Input Tax Credit in GSTR-2B."});
+    lines.push(CR.pers(tdsLedger,tdsAmt),CR.real(bc,netPay));
+    const note=`TDS (${tdsRate?tdsRate+"%":""}) of ${inr(tdsAmt)} is computed on the base value ${inr(base)}${gst>0?` (EXCLUDING GST of ${inr(gst)})`:""}. Net payable to vendor: ${inr(netPay)}.`;
+    return finish(lines,`Being ${eName.replace(" A/c","").toLowerCase()} paid via ${bc}${rateTxt}, after deducting TDS u/s ${secLabel}${tdsRate?` @${tdsRate}%`:""}${sfx}.`,
+      cashGuide(true,bc,lines,ledgers,eTip),
+      note);
   }
 
-  // 5. Payment (expense or party)
-  let exp=null;for(const e of EXPENSES){if(e[0].test(lower)){exp=e;break;}}
-  const pParty=partyAfter(text,"to");
+  // ---- Security / fixed deposit ----
+  if(has(/security deposit|fixed deposit|\bfd\b|earnest money/)){
+    const nm=has(/fixed deposit|\bfd\b/)?"Fixed Deposit A/c":"Security Deposit A/c";
+    const back=has(/refund|matur|returned|received back/);
+    const lines=back?[DR.real(bc,amount),CR.real(nm,amount)]:[DR.real(nm,amount),CR.real(bc,amount)];
+    return finish(lines,`Being ${nm.replace(" A/c","").toLowerCase()} ${back?"received back in":"paid from"} ${bc}${sfx}.`,
+      cashGuide(!back,bc,lines,cashLedgers(lg(nm,"Deposits (Asset)")),"Deposits are assets, not expenses. Do not charge them to the P&L."));
+  }
+
+  // ---- Drawings ----
+  if(has(/\bdrawings?\b|personal use|personal expense|household|(?:owner|proprietor) (?:took|withdrew)|for self/)){
+    if(goodsWord){
+      const lines=[DR.pers("Drawings A/c",amount),L("Purchases A/c",0,amount,"Nominal","Credit goods leaving the business")];
+      return finish(lines,`Being goods taken by the proprietor for personal use${sfx}.`,
+        jGuide(lines,[lg("Drawings A/c","Capital Account"),lg("Purchases A/c","Purchase Accounts")],"Drawings reduce the owner's capital. Remember to reverse ITC under GST Sec 17(5)(h) if GST credit was claimed earlier."));
+    }
+    const lines=[DR.pers("Drawings A/c",amount),CR.real(bc,amount)];
+    return finish(lines,`Being cash/bank withdrawn by the proprietor for personal use${sfx}.`,
+      cashGuide(true,bc,lines,cashLedgers(lg("Drawings A/c","Capital Account")),"Drawings reduce the owner's capital. They are never a business expense."));
+  }
+
+  // ---- Capital introduced ----
+  if(has(/\bcapital\b|invested|started (?:a )?business|commenced business|introduced/)&&!has(/loan|borrow/)){
+    const lines=[DR.real(bc,amount),CR.pers("Capital A/c",amount)];
+    return finish(lines,`Being capital introduced by the proprietor in ${bc}${sfx}.`,
+      cashGuide(false,bc,lines,cashLedgers(lg("Capital A/c","Capital Account")),"Capital is a liability to the owner, not an income of the business."));
+  }
+
+  // ---- Contra ----
+  if((found.length>=2&&has(/transfer/))||has(/\bwithdr\w*|\batm\b|petty cash|\bdeposit\w*/)){
+    let dr,cr,drg,crg,verb;
+    if(found.length>=2){
+      const fm=lower.match(/from\s+(?:my\s+)?([a-z]+)/);
+      let src=found.find(b=>fm&&b.toLowerCase().startsWith(fm[1]))||found[0];
+      const dst=found.find(b=>b!==src);
+      dr=dst;cr=src;drg=crg="Bank Accounts";verb=`transferred from ${src} to ${dst}`;
+    }else{
+      const dep=has(/\bdeposit/);
+      const b=bank||"Bank A/c";
+      dr=dep?b:"Cash A/c";cr=dep?"Cash A/c":b;drg=dep?"Bank Accounts":"Cash-in-Hand";crg=dep?"Cash-in-Hand":"Bank Accounts";
+      verb=dep?`deposited into ${b}`:`withdrawn from ${b}`;
+    }
+    const lines=[DR.real(dr,amount),CR.real(cr,amount)];
+    return finish(lines,`Being cash ${verb}${sfx}.`,
+      gd("Contra","F4",[lg(dr,drg),lg(cr,crg)],[...open("F4","Contra"),"Press F2 and set the voucher date.",`In Account, select ${dr} (Dr).`,`Under Particulars, select ${cr} (Cr) and enter ${inr(amount)}.`,SAVE],
+      "Use Contra only for cash-to-bank, bank-to-cash and bank-to-bank movements."));
+  }
+
+  // ---- Loans ----
+  if(has(/\bloan\b|borrow|\bemi\b/)&&!has(/interest/)){
+    const repay=has(/repa|paid back|returned|clear|installment|\bemi\b/);
+    const given=!repay&&has(/\bgiven\b|\bgave\b|\blent\b|loan to|advanced/);
+    const party=repay?(partyAfter(text,"to|of")):given?partyAfter(text,"to"):partyAfter(text,"from");
+    const ln=party?`${party} Loan A/c`:"Loan A/c";
+    let bk=bc;
+    if(party&&found.length>=2){const o=found.find(b=>!b.toLowerCase().startsWith(party.toLowerCase().split(" ")[0]));if(o)bk=o;}
+    const bkg=bk==="Cash A/c"?"Cash-in-Hand":"Bank Accounts";
+    const lg2=[lg(bk,bkg)];
+    if(repay){
+      const lines=[DR.pers(ln,amount),CR.real(bk,amount)];
+      return finish(lines,`Being loan repaid${party?" to "+party:""} from ${bk}${sfx}.`,
+        cashGuide(true,bk,lines,[...lg2,lg(ln,"Unsecured Loans")],"For EMIs, split the interest part into Interest Paid A/c; only the principal reduces the loan."));
+    }
+    if(given){
+      const lines=[DR.pers(ln,amount),CR.real(bk,amount)];
+      return finish(lines,`Being loan given${party?" to "+party:""} from ${bk}${sfx}.`,
+        cashGuide(true,bk,lines,[...lg2,lg(ln,"Loans & Advances (Asset)")],"A loan given is an asset. Interest earned on it is recorded separately as income."));
+    }
+    const lines=[DR.real(bk,amount),CR.pers(ln,amount)];
+    return finish(lines,`Being loan taken${party?" from "+party:""} in ${bk}${sfx}.`,
+      cashGuide(false,bk,lines,[...lg2,lg(ln,"Unsecured Loans")],"A loan is a liability, not an income. Record interest on it separately when paid."));
+  }
+
+  // ---- Depreciation ----
+  if(has(/depreciat/)){
+    const pm=lower.match(/(\d+(?:\.\d+)?)\s*%/);
+    const amt=(pm&&has(/\bon\b/))?r2(amount*parseFloat(pm[1])/100):amount;
+    const an=asset?nice(asset)+" A/c":"Fixed Assets A/c";
+    const lines=[DR.nom("Depreciation A/c",amt),CR.real(an,amt)];
+    return finish(lines,`Being depreciation charged on ${an.replace(" A/c","").toLowerCase()}${pm&&has(/\bon\b/)?` @ ${pm[1]}%`:""}${sfx}.`,
+      jGuide(lines,[lg("Depreciation A/c","Indirect Expenses"),lg(an,"Fixed Assets")],"Depreciation is a non-cash expense. No bank or cash ledger is ever touched."));
+  }
+
+  // ---- Bad debts / provision ----
+  if(has(/provision for|\bprovision\b.*(?:bad|doubtful)/)&&has(/bad|doubtful/)){
+    const lines=[DR.nom("Bad Debts A/c",amount),CR.pers("Provision for Doubtful Debts A/c",amount)];
+    return finish(lines,`Being provision created for doubtful debts${sfx}.`,
+      jGuide(lines,[lg("Bad Debts A/c","Indirect Expenses"),lg("Provision for Doubtful Debts A/c","Provisions")],"The provision is a liability-side estimate. Actual bad debts later reduce it."));
+  }
+  if(has(/bad debts?/)){
+    if(has(/recover/)){
+      const lines=[DR.real(bc,amount),CR.nom("Bad Debts Recovered A/c",amount)];
+      return finish(lines,`Being bad debts recovered in ${bc}${sfx}.`,
+        cashGuide(false,bc,lines,cashLedgers(lg("Bad Debts Recovered A/c","Indirect Incomes")),"Bad debts recovered is an income of the year of recovery."));
+    }
+    const p=partyAfter(text,"from|of|by")||"Sundry Debtors";
+    const lines=[DR.nom("Bad Debts A/c",amount),CR.pers(p,amount)];
+    return finish(lines,`Being bad debts written off${p!=="Sundry Debtors"?" of "+p:""}${sfx}.`,
+      jGuide(lines,[lg("Bad Debts A/c","Indirect Expenses"),lg(p,"Sundry Debtors")],"Pick the customer's pending bill under Bill-wise Details so the outstanding report clears."));
+  }
+
+  // ---- Closing stock ----
+  if(has(/closing stock|stock at (?:the )?end|unsold stock/)){
+    const lines=[DR.real("Closing Stock A/c",amount),L("Trading A/c",0,amount,"Nominal","Credit stock carried forward")];
+    return finish(lines,`Being closing stock brought into the books${sfx}.`,
+      jGuide(lines,[lg("Closing Stock A/c","Stock-in-Hand"),lg("Trading A/c","Primary")],"With inventory on, TallyPrime values closing stock automatically. Use this entry only for books without stock items."));
+  }
+
+  // ---- Discounts ----
+  if(has(/discount/)&&has(/allowed|given|to customer|\bto\b/)&&!has(/discount received|received discount|got discount/)){
+    const p=partyAfter(text,"to")||"Sundry Debtors";
+    const lines=[DR.nom("Discount Allowed A/c",amount),CR.pers(p,amount)];
+    return finish(lines,`Being discount allowed${p!=="Sundry Debtors"?" to "+p:""}${sfx}.`,
+      jGuide(lines,[lg("Discount Allowed A/c","Indirect Expenses"),lg(p,"Sundry Debtors")],"Discount allowed is a loss to you, so it is debited."));
+  }
+  if(has(/discount/)){
+    const p=partyAfter(text,"from")||"Sundry Creditors";
+    const lines=[DR.pers(p,amount),CR.nom("Discount Received A/c",amount)];
+    return finish(lines,`Being discount received${p!=="Sundry Creditors"?" from "+p:""}${sfx}.`,
+      jGuide(lines,[lg(p,"Sundry Creditors"),lg("Discount Received A/c","Indirect Incomes")],"Discount received is a gain, so it is credited."));
+  }
+
+  // ---- Sales / purchase returns ----
+  if(has(/(?:sales?|purchases?)\s+returns?|return (?:inward|outward)|returned (?:the )?(?:goods |items |material )?(?:by|to)|goods returned|returned goods/)){
+    const isPurch=has(/purchases?\s+returns?|return outward|returned (?:the )?(?:goods |items |material )?to|goods returned to/)&&!has(/returned by/);
+    const p=isPurch?(partyAfter(text,"to")||"Sundry Creditors"):(partyAfter(text,"by|from")||"Sundry Debtors");
+    const cashBack=payNow&&has(/refund|cash|bank|upi/);
+    if(isPurch){
+      const lines=[cashBack?DR.real(bc,total):DR.pers(p,total),L("Purchase Returns A/c",0,base,"Nominal","Credit all incomes and gains")];
+      const ledgers=[lg(cashBack?bc:p,cashBack?bcg:"Sundry Creditors"),lg("Purchase Returns A/c","Purchase Accounts")];
+      if(gst>0){const g=gstLines("Input",gst,rate,inter);lines.push(...flip(g.lines));ledgers.push(...g.ledgers);}
+      return finish(lines,`Being goods returned to ${p}${rateTxt}${sfx}.`,
+        gd("Debit Note","Ctrl+F9",ledgers,[...open("Ctrl+F9","Debit Note"),`Select ${p} as the party and enter the original invoice in Bill-wise Details.`,`Credit Purchase Returns A/c with ${inr(base)}.`,...(gst>0?[`Reverse the Input GST ledger(s), ${inr(gst)} in total.`]:[]),SAVE],
+        "Enable Debit/Credit Notes in F11 Features if missing. A purchase return reduces your purchases and input tax credit."));
+    }
+    const lines=[L("Sales Returns A/c",base,0,"Nominal","Debit all expenses and losses")];
+    const ledgers=[lg("Sales Returns A/c","Sales Accounts")];
+    if(gst>0){const g=gstLines("Output",gst,rate,inter);lines.push(...flip(g.lines));ledgers.push(...g.ledgers);}
+    lines.push(cashBack?CR.real(bc,total):CR.pers(p,total));ledgers.push(lg(cashBack?bc:p,cashBack?bcg:"Sundry Debtors"));
+    return finish(lines,`Being goods returned by ${p}${rateTxt}${sfx}.`,
+      gd("Credit Note","Ctrl+F8",ledgers,[...open("Ctrl+F8","Credit Note"),`Select ${p} as the party and enter the original invoice in Bill-wise Details.`,`Debit Sales Returns A/c with ${inr(base)}.`,...(gst>0?[`Reverse the Output GST ledger(s), ${inr(gst)} in total.`]:[]),SAVE],
+      "Enable Debit/Credit Notes in F11 Features if missing. A sales return reduces your sales and your GST liability."));
+  }
+
+  // ---- Sale of a fixed asset ----
+  if(asset&&has(/\bsold\b|sale of|disposed/)&&!goodsWord){
+    const an=nice(asset)+" A/c";
+    const p=partyAfter(text,"to");
+    const credit=credWord||(!!p&&!payNow);
+    const dl=credit?(p||"Sundry Debtor"):bc;
+    const lines=[credit?DR.pers(dl,amount):DR.real(dl,amount),CR.real(an,amount)];
+    const ledgers=[lg(dl,credit?"Sundry Debtors":bcg),lg(an,"Fixed Assets")];
+    return finish(lines,`Being ${nice(asset).toLowerCase()} sold${p?" to "+p:""}${sfx}.`,
+      credit?jGuide(lines,ledgers,"This assumes sale price equals book value. Record profit or loss on sale separately.")
+            :cashGuide(false,bc,lines,ledgers,"This assumes sale price equals book value. Record profit or loss on sale separately."));
+  }
+
+  // ---- Heads: expenses / incomes ----
+  const expHead=EXPENSES.find(e=>e[0].test(lower));
+  const incHead=INCOMES.find(i=>i[0].test(lower));
+  const incCue=has(/receiv|earn|income|credited|receivable|unearned|\bmila\b|prapt|from tenant/);
+  const isIncome=!!incHead&&incCue&&!has(/\bpaid\b|\bpay\b|payable/);
+  const isExpense=!!expHead&&!isIncome;
+  const prepCue=has(/prepaid|paid in advance|in advance/);
+  const outCue=has(/outstanding|accrued|\bdue\b|unpaid|payable|not (?:yet )?paid|not (?:yet )?received|\bbaki\b|\bbaaki\b|pending|receivable/);
+  const settle=has(/\b(?:paid|cleared|settled|discharged|received|collected)\b/)&&!has(/not (?:yet )?(?:paid|received)|unpaid/)&&has(/outstanding|accrued|\bdue\b|pending/);
+  const adjust=has(/adjust|expired|transfer|consumed|written off|now due|expires/);
+
+  if(isExpense&&(prepCue||outCue)&&!has(/\bsold\b|\bsale\b/)){
+    const [,eName,short]=expHead;
+    const outL=`${short} Outstanding A/c`, prepL=`Prepaid ${short} A/c`;
+    if(prepCue){
+      if(adjust){
+        const lines=[DR.nom(eName,amount),CR.real(prepL,amount)];
+        return finish(lines,`Being prepaid ${short.toLowerCase()} adjusted for the period${sfx}.`,
+          jGuide(lines,[lg(eName,"Indirect Expenses"),lg(prepL,"Current Assets")],"Move only the part that relates to the current year from prepaid to expense."));
+      }
+      const lines=[DR.real(prepL,amount),CR.real(bc,amount)];
+      return finish(lines,`Being ${short.toLowerCase()} paid in advance via ${bc}${sfx}.`,
+        cashGuide(true,bc,lines,cashLedgers(lg(prepL,"Current Assets")),"Prepaid expense is an asset. Transfer the used portion to the expense account at year end."));
+    }
+    if(settle){
+      const lines=[DR.pers(outL,amount),CR.real(bc,amount)];
+      return finish(lines,`Being outstanding ${short.toLowerCase()} paid via ${bc}${sfx}.`,
+        cashGuide(true,bc,lines,cashLedgers(lg(outL,"Current Liabilities")),"This clears the liability. Do not debit the expense account again."));
+    }
+    const party=partyAfter(text,"to");
+    const crName=party||outL;
+    const lines=[DR.nom(eName,amount),CR.pers(crName,amount)];
+    return finish(lines,`Being ${short.toLowerCase()} outstanding for the period${party?" payable to "+party:""}${sfx}.`,
+      jGuide(lines,[lg(eName,"Indirect Expenses"),lg(crName,party?"Sundry Creditors":"Current Liabilities")],"Outstanding expense is a liability. No cash or bank is touched until you actually pay it."));
+  }
+
+  if(isIncome&&(has(/unearned|in advance/)||outCue)){
+    const [,iName,short]=incHead;
+    const accL=`Accrued ${short} A/c`, unL=`${short} Received in Advance A/c`;
+    if(has(/unearned|received in advance|advance received/)){
+      const lines=[DR.real(bc,amount),CR.pers(unL,amount)];
+      return finish(lines,`Being ${short.toLowerCase()} received in advance in ${bc}${sfx}.`,
+        cashGuide(false,bc,lines,cashLedgers(lg(unL,"Current Liabilities")),"Unearned income is a liability until the period it relates to is over."));
+    }
+    const got=has(/\b(?:received|collected|mila|prapt)\b/)&&!has(/not (?:yet )?received/);
+    if(got){
+      const lines=[DR.real(bc,amount),CR.real(accL,amount)];
+      return finish(lines,`Being accrued ${short.toLowerCase()} received in ${bc}${sfx}.`,
+        cashGuide(false,bc,lines,cashLedgers(lg(accL,"Current Assets")),"This clears the receivable. Do not credit the income account again."));
+    }
+    const lines=[DR.real(accL,amount),CR.nom(iName,amount)];
+    return finish(lines,`Being ${short.toLowerCase()} accrued but not yet received${sfx}.`,
+      jGuide(lines,[lg(accL,"Current Assets"),lg(iName,"Indirect Incomes")],"Accrued income is an asset. No cash or bank is touched until you receive it."));
+  }
+
+  if(isIncome){
+    const [,iName,short]=incHead;
+    const lines=[DR.real(bc,amount),CR.nom(iName,amount)];
+    return finish(lines,`Being ${short.toLowerCase()} received in ${bc}${sfx}.`,
+      cashGuide(false,bc,lines,cashLedgers(lg(iName,"Indirect Incomes")),short==="Interest"?"Check whether TDS was deducted on this interest and book it as a receivable if so.":"Income goes to an Indirect Incomes ledger, not to Sales."));
+  }
+
+  // ---- Receipt from party ----
+  if(has(/receiv|\bmila\b|prapt|collected|got paid/)&&!has(/\bsold\b/)){
+    const p=(text.match(/^\s*([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)*)\s+(?:se|ne)\b/)||[])[1]||partyAfter(text,"from")||"Sundry Debtor";
+    const adv=has(/advance/);
+    const lines=[DR.real(bc,amount),CR.pers(p,amount)];
+    return finish(lines,`Being amount received from ${p} via ${bc}${sfx}.`,
+      cashGuide(false,bc,lines,cashLedgers(lg(p,"Sundry Debtors")),adv?"Choose New Ref / Advance in Bill-wise Details so it adjusts against the next invoice.":"Using Against Ref keeps your Outstanding Receivables report accurate.",
+        [adv?"In Bill-wise Details choose New Ref and tag it as Advance.":"In Bill-wise Details choose Against Ref to settle an old invoice, or On Account."]));
+  }
+
+  // ---- Sales ----
+  if(has(/\bsold\b|\bsale\b|\bsales\b|billed|invoice.*\bto\b/)){
+    const p=partyAfter(text,"to");
+    const credit=credWord||(!!p&&!payNow);
+    const dl=credit?(p||"Sundry Debtor"):bc, dg=credit?"Sundry Debtors":bcg;
+    const lines=[credit?DR.pers(dl,total):DR.real(dl,total),CR.nom("Sales A/c",base)];
+    const ledgers=[lg(dl,dg),lg("Sales A/c","Sales Accounts")];
+    if(gst>0){const g=gstLines("Output",gst,rate,inter);lines.push(...g.lines);ledgers.push(...g.ledgers);}
+    return finish(lines,`Being goods sold to ${credit?dl:"customer"}${rateTxt}${sfx}.`,
+      gd("Sales","F8",ledgers,[...open("F8","Sales"),"Press Ctrl+H (Change Mode) and pick As Voucher (or use Item Invoice for stock items).",
+        `Debit ${dl} with ${inr(total)}.`,`Credit Sales A/c with ${inr(base)}.`,...(gst>0?[`Credit the Output GST ledger(s), ${inr(gst)} in total.`]:[]),SAVE],
+       gst>0?"Enable GST in F11 Features so Output CGST/SGST can be auto-calculated in invoice mode.":"Press Alt+P to print the sales invoice right after saving."));
+  }
+
+  // ---- Purchase ----
+  if(has(/purchas|bought|\bbuy\b/)){
+    const p=partyAfter(text,"from");
+    const credit=credWord||(!!p&&!payNow);
+    const cl=credit?(p||"Sundry Creditor"):bc, cg=credit?"Sundry Creditors":bcg;
+    if(expHead&&!goodsWord&&!asset){
+      const [,eName,short,etip]=expHead;
+      const lines=[DR.nom(eName,base)];const ledgers=[lg(eName,"Indirect Expenses"),lg(cl,cg)];
+      if(gst>0){const g=gstLines("Input",gst,rate,inter);lines.push(...g.lines);ledgers.push(...g.ledgers);}
+      lines.push(credit?CR.pers(cl,total):CR.real(cl,total));
+      return finish(lines,`Being ${short.toLowerCase()} purchased${credit?" from "+cl:""}${rateTxt}${sfx}.`,
+        credit?jGuide(lines,ledgers,etip):cashGuide(true,bc,lines,ledgers,etip));
+    }
+    const an=asset?nice(asset)+" A/c":"Purchase A/c";
+    const ag=asset?"Fixed Assets":"Purchase Accounts";
+    const lines=[asset?DR.real(an,base):DR.nom(an,base)];
+    const ledgers=[lg(an,ag),lg(cl,cg)];
+    if(gst>0){const g=gstLines("Input",gst,rate,inter);lines.push(...g.lines);ledgers.push(...g.ledgers);}
+    lines.push(credit?CR.pers(cl,total):CR.real(cl,total));
+    const useJournal=!!asset&&credit, usePayment=!!asset&&!credit;
+    const note=`Being ${an.replace(" A/c","").toLowerCase()} purchased${credit?" from "+cl:""}${rateTxt}${sfx}.`;
+    const atip=asset?"Fixed assets belong under Fixed Assets, not Purchase A/c. Remember depreciation at year end.":"Keep the supplier tax invoice to claim Input Tax Credit in GSTR-2B.";
+    if(useJournal)return finish(lines,note,jGuide(lines,ledgers,atip));
+    if(usePayment)return finish(lines,note,cashGuide(true,bc,lines,ledgers,atip));
+    return finish(lines,note,gd("Purchase","F9",ledgers,[...open("F9","Purchase"),"Press Ctrl+H and pick As Voucher (or use Item Invoice for stock items).",
+      `Debit ${an} with ${inr(base)}.`,...(gst>0?[`Debit the Input GST ledger(s), ${inr(gst)} in total.`]:[]),`Credit ${cl} with ${inr(total)}.`,"Enter the supplier invoice number, then save with Ctrl+A."],atip));
+  }
+
+  // ---- Payment (expense or party) ----
+  const pParty=partyAfter(text,"to")||(text.match(/^\s*([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z&.]+)*)\s+ko\b/)||[])[1]
+    ||(text.match(/\b(?:paid|pay)\s+([A-Z][A-Za-z]+(?:\s+[A-Za-z&.]+)*)\s+(?:₹|rs|\d)/)||[])[1]||null;
   let target,group,tip;
-  if(exp){target=exp[1];group=exp[2];tip=exp[3];}
-  else if(pParty&&/\bpaid|\bpay\b|payment|\bdiya\b|bhugtan/.test(lower)){target=pParty;group="Sundry Creditors";tip="Use Against Ref in Bill-wise Details to settle the supplier's pending bill.";}
-  else{target="General Expenses A/c";group="Indirect Expenses";tip="Create a specific expense ledger if this recurs, so your P&L stays clear.";}
+  if(isExpense){target=expHead[1];group="Indirect Expenses";tip=expHead[3];}
+  else if(pParty&&has(/\bpaid\b|\bpay\b|payment|\bdiya\b|\bdiye\b|bhugtan/)){
+    target=pParty;group="Sundry Creditors";
+    tip=has(/advance/)?"Choose New Ref / Advance in Bill-wise Details so it adjusts against the next bill.":"Use Against Ref in Bill-wise Details to settle the supplier's pending bill.";
+  }else{target="General Expenses A/c";group="Indirect Expenses";tip="Create a specific expense ledger if this recurs, so your P&L stays clear.";}
   const isParty=group==="Sundry Creditors";
-  const lines=[{ledgerName:target,debit:base,credit:0,accountType:isParty?"Personal":"Nominal",goldenRule:isParty?"Debit the receiver":"Debit all expenses and losses"}];
-  const ledgers=[{name:target,group},{name:bc,group:bcg}];
+  const lines=[isParty?DR.pers(target,gst>0?total:base):DR.nom(target,base)];
+  const ledgers=[lg(target,group),lg(bc,bcg)];
   if(gst>0&&!isParty){const g=gstLines("Input",gst,rate,inter);lines.push(...g.lines);ledgers.push(...g.ledgers);}
-  else if(gst>0){lines[0].debit=total;}
-  lines.push({ledgerName:bc,debit:0,credit:total,accountType:"Real",goldenRule:"Credit what goes out"});
+  lines.push(CR.real(bc,total));
   return finish(lines,`Being ${isParty?"payment made to "+target:target.replace(" A/c","").toLowerCase()+" paid"} via ${bc}${rateTxt}${sfx}.`,
-    {voucherType:"Payment",shortcutKey:"F5",ledgersRequired:ledgers,
-     steps:["Go to Gateway of Tally > Vouchers.","Press F5 for Payment.",`In Account, select ${bc}.`,
-      `Under Particulars, select ${target} and enter ${inr(base)}.`,
-      ...(gst>0&&!isParty?[`Add the Input GST ledger(s), ${inr(gst)} in total.`]:[]),"Add narration and press Ctrl+A to save."],
-     tip});
+    cashGuide(true,bc,lines,ledgers,tip));
 }
 
 // ---------- AI (optional) ----------
@@ -638,16 +1372,22 @@ function validAI(p){
   return true;
 }
 async function askGemini(desc,date,refNo,gstMode){
-  const sys=`You are a senior Indian Chartered Accountant and TallyPrime expert. Convert the user's transaction (English or Hinglish) into:
-1. A balanced double-entry journal using Indian accounting and GST rules (CGST+SGST intra-state, IGST inter-state). For "incl. GST" back-calculate the base as Amount/(1+Rate/100); for "+ GST" add tax on top. Total debit must equal total credit to 2 decimals.
+  const sys=`You are a senior Indian Chartered Accountant and TallyPrime expert (FY 2026-27). Convert the user's transaction (English or Hinglish) into:
+1. A balanced double-entry journal using Indian accounting, GST, and TDS rules.
+   - GST: CGST+SGST intra-state, IGST inter-state. For "incl. GST" back-calculate base = Amount/(1+Rate/100); for "+ GST" add tax on top.
+   - TDS: ALWAYS calculate TDS on the base taxable value EXCLUDING GST. Note both legacy 194-series and Income-tax Act 2025 (Sec 392/393) where relevant. Common FY 2026-27 rates: 194C (1% ind/HUF, 2% others), 194J (10% prof, 2% tech), 194-I (10% building, 2% plant/machinery), 194H (2% commission).
+   - RCM (Reverse Charge): Do not pay GST to vendor; explain the F7 Stat Adjustment liability entry in taxNote.
+   - Statutory payments: TDS Payable (Duties & Taxes), GST Payable (Duties & Taxes), Advance Tax (Current Assets), Professional Tax (Indirect Expenses or Payable).
+   - Total debit must equal total credit to 2 decimals.
 2. A narration starting with "Being".
-3. TallyPrime steps: exact voucher type and shortcut (F4 Contra, F5 Payment, F6 Receipt, F7 Journal, F8 Sales, F9 Purchase), the Under (Group) for every ledger, screen flow, and one practical tip.`;
+3. TallyPrime steps: exact voucher type and shortcut (F4 Contra, F5 Payment, F6 Receipt, F7 Journal, F8 Sales, F9 Purchase), Under (Group) for every ledger, screen flow, and one practical compliance tip (e.g., Ctrl+F Stat Payment for TDS/GST).
+4. Optional concise taxNote explaining GST/TDS calculation.`;
   const prompt=`Transaction: "${desc}"\nVoucher date: ${date}\nInvoice/Ref: ${refNo||"Not specified"}\nGST mode: ${gstMode}`;
   const S={type:"STRING"},N={type:"NUMBER"};
   const body={systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:prompt}]}],
     generationConfig:{responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{
       journalLines:{type:"ARRAY",items:{type:"OBJECT",properties:{ledgerName:S,debit:N,credit:N,accountType:S,goldenRule:S},required:["ledgerName","debit","credit","accountType","goldenRule"]}},
-      totalDebit:N,totalCredit:N,narration:S,
+      totalDebit:N,totalCredit:N,narration:S,taxNote:S,
       tallyGuide:{type:"OBJECT",properties:{voucherType:S,shortcutKey:S,ledgersRequired:{type:"ARRAY",items:{type:"OBJECT",properties:{name:S,group:S},required:["name","group"]}},steps:{type:"ARRAY",items:S},tip:S},required:["voucherType","shortcutKey","ledgersRequired","steps","tip"]}
     },required:["journalLines","totalDebit","totalCredit","narration","tallyGuide"]}}};
   const res=await fetchRetry(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
@@ -667,14 +1407,14 @@ async function convert(){
   const refNo=$("txRef").value.trim();
   const gstMode=$("gstMode").value;
   $("err").classList.add("hidden");
-  if(!desc){showErr("Please describe a transaction, for example: Paid office rent ₹25,000 by bank.");return;}
+  if(!desc){showErr("Please describe a transaction, for example: Paid CA fees ₹50,000 + 18% GST less 10% TDS by HDFC bank.");return;}
   const btn=$("go");btn.disabled=true;$("loading").classList.remove("hidden");
   const t0=Date.now();
   try{
     let parsed=null;
     if(apiKey){try{parsed=await askGemini(desc,date,refNo,gstMode);}catch(e){console.error(e);toast("AI unavailable, using offline engine");}}
     if(!parsed)parsed=parseOffline(desc,gstMode,refNo);
-    const wait=700-(Date.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait));
+    const wait=550-(Date.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait));
     const rec={id:String(Date.now()),date,refNo,description:desc,...parsed};
     current=rec;render(rec);saveHistory(rec);goto(2);
   }catch(e){
@@ -696,12 +1436,15 @@ function render(d){
   const bal=Math.abs(dr-cr)<0.05;
   const b=$("balBadge");
   b.className="stampb"+(bal?"":" bad");
-  b.innerHTML=bal?ic("check")+"balanced!":ic("warn")+"off by "+inr(Math.abs(dr-cr));
+  b.innerHTML=bal?ic("check")+"Balanced":ic("warn")+"Off by "+inr(Math.abs(dr-cr));
+  const tn=$("taxNote");
+  if(d.taxNote){tn.innerHTML=`<b>Tax Note:</b> ${esc(d.taxNote)}`;tn.classList.remove("hidden");}
+  else{tn.classList.add("hidden");}
   $("narr").textContent=d.narration||"";
   const t=d.tallyGuide||{};
   $("vKey").textContent=t.shortcutKey||"—";
   $("vName").textContent=t.voucherType||"Voucher";
-  $("ledgers").innerHTML=(t.ledgersRequired||[]).map(l=>`<div class="tk"><b>${esc(l.name)}</b><span>under: ${esc(l.group)}</span></div>`).join("");
+  $("ledgers").innerHTML=(t.ledgersRequired||[]).map(l=>`<div class="tk"><b>${esc(l.name)}</b><span>Under: ${esc(l.group)}</span></div>`).join("");
   $("steps").innerHTML=(t.steps||[]).map((s,i)=>`<li><span class="n">${i+1}</span><span class="t">${esc(s)}</span></li>`).join("");
   $("tip").textContent=t.tip||"Press Ctrl+A to accept and save a voucher in TallyPrime.";
   refreshNav();
@@ -712,6 +1455,7 @@ function copySteps(){
   let s=`TallyPrime entry guide\nVoucher: ${t.voucherType} (${t.shortcutKey})\n\nLedgers:\n`;
   (t.ledgersRequired||[]).forEach(l=>s+=`- ${l.name} [Under: ${l.group}]\n`);
   s+="\nSteps:\n";(t.steps||[]).forEach((x,i)=>s+=`${i+1}. ${x}\n`);
+  if(current.taxNote)s+=`\nTax Note: ${current.taxNote}\n`;
   if(t.tip)s+=`\nTip: ${t.tip}\n`;
   s+=`\nNarration: ${current.narration}`;
   copyRaw(s,"Steps copied!");
@@ -736,7 +1480,7 @@ function renderHistory(){
       <p>${esc(h.description)}</p>
       <div class="row"><span class="chipv">${esc(v)}</span><span class="amt">${inr(h.totalDebit)}</span></div>
       <div class="d">${esc(fmtDate(h.date))}</div></div>`;}).join("")
-    :'<div class="none">Nothing here yet.<br>Your converted entries land here ✿</div>';
+    :'<div class="none">Nothing saved yet.<br>Your converted entries will appear here.</div>';
 }
 document.addEventListener("click",e=>{
   const del=e.target.closest("[data-del]");
@@ -749,18 +1493,17 @@ document.addEventListener("click",e=>{
 function exportCSV(){
   if(!history.length){toast("Nothing to export yet");return;}
   const q=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
-  const head=["Date","Ref No","Description","Voucher Type","Debit Ledgers","Credit Ledgers","Total Amount (INR)","Narration"];
+  const head=["Date","Ref No","Description","Voucher Type","Debit Ledgers","Credit Ledgers","Total Amount (INR)","Narration","Tax Note"];
   const rows=history.map(h=>{
     const L=h.journalLines||[];
     return [h.date,h.refNo,h.description,h.tallyGuide?`${h.tallyGuide.voucherType} (${h.tallyGuide.shortcutKey})`:"",
       L.filter(l=>l.debit>0).map(l=>`${l.ledgerName} (${l.debit})`).join("; "),
-      L.filter(l=>l.credit>0).map(l=>`${l.ledgerName} (${l.credit})`).join("; "),h.totalDebit,h.narration].map(q).join(",");});
+      L.filter(l=>l.credit>0).map(l=>`${l.ledgerName} (${l.credit})`).join("; "),h.totalDebit,h.narration,h.taxNote||""].map(q).join(",");});
   const blob=new Blob(["\ufeff"+[head.map(q).join(","),...rows].join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`journal-to-tally-${localDate()}.csv`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   toast("CSV exported!");
 }
-
 </script>
 </body>
 </html>
